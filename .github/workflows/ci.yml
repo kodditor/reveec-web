@@ -47,3 +47,21 @@ jobs:
 
       - name: Format check
         run: pnpm format:check
+
+  docs-sync:
+    name: Shared docs drift check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check docs/shared against reveec-core
+        env:
+          REVEEC_DOCS_TOKEN: ${{ secrets.REVEEC_DOCS_TOKEN }}
+        run: node scripts/docs-sync.mjs --check

@@ -118,6 +118,7 @@ export const SkuDetailSchema = z.object({
   stages: z.array(StageResultSchema),
   isRerunning: z.boolean().default(false),
   rerunReason: z.string().nullable().optional(),
+  activeRunId: z.string().nullable().optional(),
 });
 
 export const DossierSchema = z.object({

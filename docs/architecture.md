@@ -2,67 +2,61 @@
 
 ## Stack
 
-| Layer           | Choice                               | Notes                                                      |
-| --------------- | ------------------------------------ | ---------------------------------------------------------- |
-| Language        | TypeScript (strict)                  | Shared Zod schemas at API boundary                         |
-| Bundler / dev   | Vite                                 | `/api` proxy to local `reveec-core` (`wrangler dev` :8787) |
-| UI              | React 19                             | Function components only                                   |
-| Routing         | TanStack Router (file-based)         | `src/routes/*` → `src/routeTree.gen.ts`                    |
-| Server state    | TanStack Query                       | Fetch/cache SKU + workspace + dossier                      |
-| Validation      | Zod                                  | Parse API JSON; draft contract in `docs/api-contract.md`   |
-| Styling         | Tailwind CSS v4                      | `@tailwindcss/vite`; calm broker-tool aesthetic            |
-| Tests           | Vitest + Testing Library             | Component + future route tests                             |
-| Package manager | pnpm                                 | Lockfile committed                                         |
-| Lint / format   | oxlint + Prettier                    | `pnpm lint`, `pnpm format`                                 |
-| Deploy target   | Cloudflare **Workers static assets** | SPA `not_found_handling`; not Pages                        |
+| Layer         | Choice                                                   |
+| ------------- | -------------------------------------------------------- |
+| UI            | React 19 + Vite                                          |
+| Routing       | TanStack Router (file-based) + Clerk `beforeLoad` guards |
+| Server state  | TanStack Query                                           |
+| Auth          | `@clerk/react` Organizations + email magic-link          |
+| Config        | `src/config.ts` (Zod-validated `import.meta.env`)        |
+| Validation    | Zod API schemas                                          |
+| Styling       | Tailwind CSS v4                                          |
+| Lint / format | oxlint + oxfmt                                           |
+| Progress      | SSE `useRunEvents` (no polling)                          |
+| Deploy target | Cloudflare Workers static assets                         |
 
-## Routing map
+## Config
 
-| Path                   | File                             | Screen         |
-| ---------------------- | -------------------------------- | -------------- |
-| `/`                    | `routes/index.tsx`               | Workspace home |
-| `/upload`              | `routes/upload.tsx`              | Intake upload  |
-| `/skus/$skuId`         | `routes/skus.$skuId.tsx`         | SKU detail     |
-| `/skus/$skuId/dossier` | `routes/skus.$skuId.dossier.tsx` | Dossier        |
+`import config from "@/config"` → `{ app, api, clerk, features }`.
 
-Root layout (`routes/__root.tsx`) wraps `QueryClientProvider` + `AppShell`.
+- `features.useMock` — typed fixtures + mock SSE
+- `features.authBypass` — skip Clerk when key absent in mock / `VITE_AUTH_BYPASS=true`
+- `api.basePath` — default `/api/v1`
 
-## Data fetching
+## Auth & routing
 
-- All HTTP through `src/lib/api/client.ts`.
-- Responses validated with Zod schemas in `src/lib/api/schemas.ts`.
-- `VITE_USE_MOCK` (default **true** unless set to `"false"`) serves typed mock data from `src/lib/mock/data.ts`.
-- Query keys: `["workspace"]`, `["sku", skuId]`, `["dossier", skuId]`.
+| Path                      | Guard                                  |
+| ------------------------- | -------------------------------------- |
+| `/sign-in`, `/sign-up`    | Public; redirect if already authed+org |
+| `/org`                    | Signed in; pick/create Organization    |
+| `/`, `/upload`, `/skus/*` | Require active org                     |
 
-## State philosophy
+Router context carries `auth` from `useRouterAuth()`. API calls use `credentials: "include"` for same-origin Clerk cookies.
 
-- **Server state** → TanStack Query only.
-- **No global client store** yet; add one only for cross-route ephemeral UI if needed.
-- **Auth session** → `src/lib/auth/seam.ts` placeholder; future `beforeLoad` guards.
+## SSE stage progress
+
+`GET {api.basePath}/runs/:runId/events`
+
+| Event       | Payload                                       |
+| ----------- | --------------------------------------------- |
+| `stage`     | `{ runId, skuId, stageResult }`               |
+| `run`       | `{ runId, skuId, status, verdict?, reason? }` |
+| `heartbeat` | `{ ts }`                                      |
+
+`useRunEvents` reconnects with Last-Event-ID and patches `["sku", skuId]` query data. Mock mode uses `MockRunEventSource`.
 
 ## Folder structure
 
 ```
 src/
-  components/          # Presentational + composite UI
-  lib/
-    api/               # client + Zod schemas
-    auth/              # auth seam (unimplemented)
-    mock/              # clearly labeled mock fixtures
-  routes/              # TanStack file routes
-  test/                # Vitest setup
-  styles.css
+  config.ts
+  components/
+  lib/api/ auth/ mock/ sse/
+  routes/
+  router.tsx
   main.tsx
-  routeTree.gen.ts     # generated — do not hand-edit
-docs/                  # source of truth for agents
-.cursor/rules/         # Cursor agent rules
-.github/workflows/     # CI
+docs/
+  shared/          # mirrored from reveec-core — do not edit
+  ux/ decisions/   # web-only
+scripts/docs-sync.mjs
 ```
-
-## Same-origin API
-
-Production browser calls `/api/...` on `reveec.kodditor.co`. Local Vite proxies `/api` → `http://127.0.0.1:8787`. Path routing between this Worker (assets) and `reveec-core` is documented in [deployment.md](./deployment.md).
-
-## Relationship to backend pipeline
-
-The UI does **not** reimplement tariff-shift or RVC math. It renders `StageResult`, flags, audit notes, BOM treatments, and dossier payloads produced by `reveec-core`.

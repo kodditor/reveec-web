@@ -11,21 +11,21 @@ Track unknowns here; resolve into ADRs or product docs when decided.
 
 ## Auth & tenancy
 
-5. Auth provider (Clerk, Cloudflare Access, custom JWT, etc.)?
-6. Workspace model: one firm → many clients → many SKUs — confirm IDs with core Mongo model (`brokerOrgId`, etc.).
-7. Roles: admin vs preparer vs read-only?
+5. ~~Auth provider~~ → **Clerk Organizations** (ADR 006). Remaining: map Clerk `orgId` ↔ core `brokerOrgId`.
+6. Roles: map Clerk org roles to preparer vs read-only?
+7. Confirm Clerk **membership required** vs optional once direct-importer SKUs exist.
 
 ## API / realtime
 
-8. SSE vs polling for stage progress?
+8. ~~SSE vs polling~~ → **SSE runs events** (ADR 008). Remaining: confirm core adopts `/api/v1/runs/:runId/events` vs older `/skus/:id/events` draft.
 9. Exact upload endpoint field names and async job resource shape?
 10. Shared schema package vs duplicated Zod until stable?
 
 ## Platform
 
-11. Production routing pattern for `/api/*` (zone routes vs dispatcher Worker)?
-12. R2 vs S3 for PDFs in production (architecture mentions either)?
-13. Custom domain / TLS already on `kodditor.co` — who owns DNS cutover?
+11. ~~Production `/api` routing~~ → zone routes, more-specific `/api/*` on core (ADR 004). Remaining: who applies DNS/route cutover.
+12. R2 vs S3 for PDFs in production?
+13. Staging hostname DNS for `staging.reveec.kodditor.co`?
 
 ## Domain / engine (affects UI copy)
 

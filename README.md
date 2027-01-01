@@ -1,38 +1,34 @@
 # reveec-web
 
-Frontend for **Reveec** — USMCA / CUSMA origin qualification for small and mid-size US customs brokers.
+Frontend for **Reveec** — USMCA / CUSMA origin qualification for customs brokers.
 
-Production target: [`https://reveec.kodditor.co`](https://reveec.kodditor.co) with API same-origin at `/api/*` (`kodditor/reveec-core`).
+Production: `https://reveec.kodditor.co` (this Worker) with API same-origin at `/api/*` (`reveec-core`).
 
-## Docs (source of truth)
+## Docs
 
-Start at **[`docs/README.md`](./docs/README.md)**. Cursor agents: see [`AGENTS.md`](./AGENTS.md).
-
-## Stack
-
-React · Vite · TypeScript · TanStack Router · TanStack Query · Zod · Tailwind · Vitest · pnpm  
-Deploy target: Cloudflare Workers static assets (not deployed from this scaffold).
+- Index: [`docs/README.md`](./docs/README.md)
+- Agents: [`AGENTS.md`](./AGENTS.md)
+- Shared (mirrored from core): [`docs/shared/`](./docs/shared/) — **do not edit; sync with `pnpm docs:sync`**
 
 ## Develop
 
 ```bash
 pnpm install
+cp .env.example .env   # add VITE_CLERK_PUBLISHABLE_KEY for real auth
 pnpm dev
 ```
 
-Mock data is on by default. To hit a local `reveec-core` (`wrangler dev` on port 8787):
-
-```bash
-cp .env.example .env
-# set VITE_USE_MOCK=false
-pnpm dev
-```
+Mock API + auth bypass are on by default when no Clerk key is set.
 
 ## Verify
 
 ```bash
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm build
+pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm format:check
+pnpm docs:sync:check
 ```
+
+## Owner setup
+
+1. **Clerk** — app with Organizations (membership required) + email magic-link; set `VITE_CLERK_PUBLISHABLE_KEY`.
+2. **GitHub secret `REVEEC_DOCS_TOKEN`** — fine-grained PAT with Contents:Read on `kodditor/reveec-core` for CI docs drift checks.
+3. Cloudflare routes for `reveec.kodditor.co/*` (web) and `/api/*` (core) — configured in Wrangler; deploy only when ready.

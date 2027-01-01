@@ -1,9 +1,13 @@
-# Architecture Decision Records
+# Architecture Decision Records (web)
 
-Lightweight ADRs for `reveec-web`. Add a new numbered file when a durable choice is made.
-
-| ADR                                       | Title                                            |
-| ----------------------------------------- | ------------------------------------------------ |
-| [001](./001-frontend-stack.md)            | Frontend stack                                   |
-| [002](./002-cloudflare-workers-assets.md) | Cloudflare Workers static assets (not Pages)     |
-| [003](./003-mock-first-api.md)            | Mock-first API client until core contract exists |
+| ADR                                       | Title                 |
+| ----------------------------------------- | --------------------- |
+| [001](./001-frontend-stack.md)            | Frontend stack        |
+| [002](./002-cloudflare-workers-assets.md) | Workers static assets |
+| [003](./003-mock-first-api.md)            | Mock-first API client |
+| [004](./004-single-domain-routes.md)      | Single domain routes  |
+| [005](./005-oxfmt.md)                     | Oxfmt                 |
+| [006](./006-clerk-organizations.md)       | Clerk Organizations   |
+| [007](./007-typed-config.md)              | Typed config          |
+| [008](./008-sse-run-events.md)            | SSE run events        |
+| [009](./009-docs-shared-mirror.md)        | docs/shared mirror    |

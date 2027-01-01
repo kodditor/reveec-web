@@ -1,15 +1,23 @@
-import { RouterProvider, createRouter } from "@tanstack/react-router";
-import { StrictMode } from "react";
+import { RouterProvider } from "@tanstack/react-router";
+import { StrictMode, useMemo } from "react";
 import { createRoot } from "react-dom/client";
-import { routeTree } from "./routeTree.gen";
+import { AppAuthProvider, useRouterAuth } from "@/lib/auth/AuthProvider";
+import { createAppRouter } from "./router";
 import "./styles.css";
 
-const router = createRouter({ routeTree });
+function App() {
+  const auth = useRouterAuth();
+  const router = useMemo(() => createAppRouter(), []);
 
-declare module "@tanstack/react-router" {
-  interface Register {
-    router: typeof router;
+  if (!auth.isLoaded) {
+    return (
+      <div className="grid min-h-screen place-items-center bg-[#efe7d8] text-stone-700">
+        Loading session…
+      </div>
+    );
   }
+
+  return <RouterProvider router={router} context={{ auth }} />;
 }
 
 const rootElement = document.getElementById("root");
@@ -19,6 +27,8 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AppAuthProvider>
+      <App />
+    </AppAuthProvider>
   </StrictMode>,
 );

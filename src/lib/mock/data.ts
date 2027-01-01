@@ -75,6 +75,7 @@ export const mockSkuDetail: SkuDetail = {
   updatedAt: "2026-12-26T22:00:00.000Z",
   isRerunning: false,
   rerunReason: null,
+  activeRunId: "run_mock_001",
   bomLines: [
     {
       lineId: "L01",
@@ -472,5 +473,6 @@ export function getMockSkuDetail(skuId: string): SkuDetail {
         : mockSkuDetail.stages,
     isRerunning: summary.verdict === "RUNNING",
     rerunReason: summary.verdict === "RUNNING" ? "SKU_REVALIDATE after BOM HS edit" : null,
+    activeRunId: summary.verdict === "RUNNING" ? "run_mock_001" : "run_mock_001",
   };
 }
