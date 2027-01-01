@@ -55,7 +55,9 @@ data: <JSON>
   type: "heartbeat";
   runId: string;
   at: string;
-  data: { ts: string };
+  data: {
+    ts: string;
+  }
 }
 ```
 
@@ -63,8 +65,12 @@ data: <JSON>
 
 ```ts
 const es = new EventSource(`/api/v1/runs/${runId}/events`, { withCredentials: true });
-es.addEventListener("stage", (e) => { /* JSON.parse(e.data) */ });
-es.addEventListener("run", (e) => { /* terminal when COMPLETED|FAILED */ });
+es.addEventListener("stage", (e) => {
+  /* JSON.parse(e.data) */
+});
+es.addEventListener("run", (e) => {
+  /* terminal when COMPLETED|FAILED */
+});
 ```
 
 On reconnect, browsers send `Last-Event-ID`; the DO replays subsequent stored events.

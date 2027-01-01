@@ -10,10 +10,10 @@
 
 ## Hostnames
 
-| Surface | Worker | Route |
-|---------|--------|-------|
-| Web app | `reveec-web` | `reveec.kodditor.co/*` |
-| API | `reveec-core` | `reveec.kodditor.co/api/*` |
+| Surface | Worker        | Route                      |
+| ------- | ------------- | -------------------------- |
+| Web app | `reveec-web`  | `reveec.kodditor.co/*`     |
+| API     | `reveec-core` | `reveec.kodditor.co/api/*` |
 
 Same origin → no CORS for cookie sessions. Nested `api.reveec.kodditor.co` would need an Advanced Certificate; we do **not** use it.
 
@@ -21,16 +21,16 @@ Same origin → no CORS for cookie sessions. Nested `api.reveec.kodditor.co` wou
 
 One proxied record for the `reveec` hostname is enough for both Workers:
 
-| Type | Name | Content | Proxy |
-|------|------|---------|-------|
+| Type     | Name     | Content | Proxy                  |
+| -------- | -------- | ------- | ---------------------- |
 | **AAAA** | `reveec` | `100::` | Proxied (orange cloud) |
 
 (`A` `192.0.2.1` is an equivalent Cloudflare “discard” placeholder pattern; AAAA `100::` is the documented Workers custom-domain style placeholder.)
 
 Optional staging:
 
-| Type | Name | Content | Proxy |
-|------|------|---------|-------|
+| Type | Name             | Content | Proxy   |
+| ---- | ---------------- | ------- | ------- |
 | AAAA | `staging.reveec` | `100::` | Proxied |
 
 ## Route precedence

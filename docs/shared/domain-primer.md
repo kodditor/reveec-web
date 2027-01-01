@@ -10,18 +10,18 @@ USMCA preference is a **self-certified** claim at entry (SPI `S` / `S+` on CBP F
 
 ## Criteria A–D (engine focus = B)
 
-| Criterion | Meaning | UI/engine note |
-|-----------|---------|----------------|
-| A | Wholly obtained | Rare for manufactured BOMs |
-| **B** | PSRO via GN 11(o) | Tariff shift ± RVC ± de minimis — **core path** |
-| C | All materials originating | Needs valid certs on every line |
-| D | Same-heading exception | **BROKER_VERIFICATION_REQUIRED** in MVP |
+| Criterion | Meaning                   | UI/engine note                                  |
+| --------- | ------------------------- | ----------------------------------------------- |
+| A         | Wholly obtained           | Rare for manufactured BOMs                      |
+| **B**     | PSRO via GN 11(o)         | Tariff shift ± RVC ± de minimis — **core path** |
+| C         | All materials originating | Needs valid certs on every line                 |
+| D         | Same-heading exception    | **BROKER_VERIFICATION_REQUIRED** in MVP         |
 
 ## Stage vs verdict (do not conflate)
 
-| Concept | Values | Where |
-|---------|--------|-------|
-| **StageStatus** | `PASS` \| `FLAGGED` \| `BLOCKED` \| `SKIPPED` | Each engine `StageResult` |
+| Concept          | Values                                                                           | Where                                        |
+| ---------------- | -------------------------------------------------------------------------------- | -------------------------------------------- |
+| **StageStatus**  | `PASS` \| `FLAGGED` \| `BLOCKED` \| `SKIPPED`                                    | Each engine `StageResult`                    |
 | **VerdictState** | `PASS` \| `FAIL` \| `BROKER_VERIFICATION_REQUIRED` \| `RUNNING` \| `NOT_STARTED` | SKU / run final determination (+ UI listing) |
 
 `FAIL` and `BROKER_VERIFICATION_REQUIRED` are **verdict** states from VerdictSynthesizer (or listing placeholders), **not** StageResult statuses.

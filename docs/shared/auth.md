@@ -17,11 +17,11 @@ Broker firm = **Clerk Organization**. Members and roles come from Clerk. All wor
 
 ## Secrets / env
 
-| Var | Purpose |
-|-----|---------|
-| `CLERK_PUBLISHABLE_KEY` | Frontend + middleware |
-| `CLERK_SECRET_KEY` | Backend verification |
-| `CLERK_WEBHOOK_SECRET` | Svix signing secret for webhooks |
+| Var                     | Purpose                          |
+| ----------------------- | -------------------------------- |
+| `CLERK_PUBLISHABLE_KEY` | Frontend + middleware            |
+| `CLERK_SECRET_KEY`      | Backend verification             |
+| `CLERK_WEBHOOK_SECRET`  | Svix signing secret for webhooks |
 
 ## Clerk Dashboard settings the owner must enable
 
