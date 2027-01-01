@@ -3,6 +3,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { BomTable } from "@/components/BomTable";
 import { StageTimeline } from "@/components/StageTimeline";
 import { StatusBadge } from "@/components/StatusBadge";
+import { CitationChip } from "@/components/ui/CitationChip";
 import { fetchSkuDetail } from "@/lib/api/client";
 import { useRunEvents } from "@/lib/sse/useRunEvents";
 
@@ -49,10 +50,15 @@ function SkuDetailPage() {
           </div>
           <div className="space-y-2 text-right">
             <StatusBadge kind="verdict" value={data.verdict} />
-            <div className="text-sm text-stone-500">HS {data.finishedHs}</div>
-            {data.ruleId ? (
-              <div className="font-mono text-xs text-stone-500">{data.ruleId}</div>
-            ) : null}
+            <div className="flex flex-col items-end gap-1 text-small text-muted">
+              <span className="font-mono tabular">HS {data.finishedHs}</span>
+              {data.ruleId ? (
+                <CitationChip
+                  label={data.ruleId}
+                  detail="Rule id from the qualification run. Open the stage audit notes for the GN 11 citation."
+                />
+              ) : null}
+            </div>
           </div>
         </div>
         <div className="flex flex-wrap gap-4 text-sm text-stone-700">
@@ -68,7 +74,15 @@ function SkuDetailPage() {
                   currency: "USD",
                 })}
           </span>
-          {data.rvcTvActual != null ? <span>RVC TV {data.rvcTvActual.toFixed(1)}%</span> : null}
+          {data.rvcTvActual != null ? (
+            <span className="inline-flex items-center gap-2">
+              <span className="font-mono tabular">RVC TV {data.rvcTvActual.toFixed(1)}%</span>
+              <CitationChip
+                label="RVC TV"
+                detail="Transaction-value Regional Value Content from the RVC engine stage. See that stage's audit notes for the formula."
+              />
+            </span>
+          ) : null}
           {data.rvcTvPotential != null ? (
             <span>Potential RVC TV {data.rvcTvPotential.toFixed(1)}%</span>
           ) : null}

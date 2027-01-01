@@ -17,17 +17,17 @@ export const Route = createRootRouteWithContext<RouterContext>()({
   component: RootLayout,
 });
 
-function isMarketingPath(pathname: string) {
-  return pathname === "/" || pathname.startsWith("/free-dossier");
+function isBarePath(pathname: string) {
+  return pathname === "/" || pathname.startsWith("/free-dossier") || pathname.startsWith("/design");
 }
 
 function RootLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const marketing = isMarketingPath(pathname);
+  const bare = isBarePath(pathname);
 
   return (
     <QueryClientProvider client={queryClient}>
-      {marketing ? (
+      {bare ? (
         <Outlet />
       ) : (
         <AppShell>

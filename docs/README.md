@@ -14,6 +14,7 @@ This `docs/` folder guides work on `kodditor/reveec-web`. **Shared contracts** l
 | [shared/sse.md](./shared/sse.md)                                                 | SSE run events (mirrored)                                |
 | [shared/routing.md](./shared/routing.md)                                         | DNS / Worker routes (mirrored)                           |
 | [api-contract.md](./api-contract.md)                                             | Pointer to `shared/api.md`                               |
+| [../DESIGN.md](../DESIGN.md)                                                     | Design tokens, voice, components — read before UI work   |
 | [ux/README.md](./ux/README.md)                                                   | Users, flows, screens, stage states, re-runs             |
 | [marketing/landing-copy.md](./marketing/landing-copy.md)                         | Public landing copy (mirror of `src/content/landing.ts`) |
 | [architecture.md](./architecture.md)                                             | Frontend stack, routing, config, Clerk, SSE              |

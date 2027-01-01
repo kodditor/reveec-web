@@ -2,24 +2,25 @@
 
 ## Stack
 
-| Layer         | Choice                                                             |
-| ------------- | ------------------------------------------------------------------ |
-| UI            | React 19 + Vite                                                    |
-| Routing       | TanStack Router (file-based) + Clerk `beforeLoad` guards           |
-| Server state  | TanStack Query                                                     |
-| Auth          | `@clerk/react` Organizations + email magic-link                    |
-| Config        | `src/config.ts` (Zod-validated `import.meta.env`)                  |
-| Validation    | Zod API schemas                                                    |
-| Styling       | Tailwind CSS v4 (workspace); **landing is unstyled semantic HTML** |
-| Lint / format | oxlint + oxfmt                                                     |
-| Progress      | SSE `useRunEvents` (no polling)                                    |
-| Deploy target | Cloudflare Workers static assets                                   |
+| Layer         | Choice                                                     |
+| ------------- | ---------------------------------------------------------- |
+| UI            | React 19 + Vite                                            |
+| Routing       | TanStack Router (file-based) + Clerk `beforeLoad` guards   |
+| Server state  | TanStack Query                                             |
+| Auth          | `@clerk/react` Organizations + email magic-link            |
+| Config        | `src/config.ts` (Zod-validated `import.meta.env`)          |
+| Validation    | Zod API schemas                                            |
+| Styling       | Tailwind CSS v4 + tokens in `src/styles.css` (`DESIGN.md`) |
+| Lint / format | oxlint + oxfmt                                             |
+| Progress      | SSE `useRunEvents` (no polling)                            |
+| Deploy target | Cloudflare Workers static assets                           |
 
 ## Route map
 
 | Path                       | Auth       | Screen                                                  |
 | -------------------------- | ---------- | ------------------------------------------------------- |
-| `/`                        | Public     | Marketing landing (copy-only / unstyled)                |
+| `/`                        | Public     | Marketing landing                                       |
+| `/design`                  | Public     | Internal design-system gallery (unlinked)               |
 | `/free-dossier`            | Public     | Free-dossier request form → future `POST /api/v1/leads` |
 | `/sign-in`, `/sign-up`     | Public     | Clerk magic-link                                        |
 | `/org`                     | Signed in  | Choose / create Organization                            |
@@ -28,13 +29,13 @@
 | `/app/skus/$skuId`         | Active org | SKU detail + stage timeline                             |
 | `/app/skus/$skuId/dossier` | Active org | Dossier view                                            |
 
-Marketing routes (`/`, `/free-dossier`) render **without** `AppShell`. Workspace routes use `AppShell`.
+Marketing routes (`/`, `/free-dossier`, `/design`) render **without** `AppShell`. Workspace routes use `AppShell`.
 
 ## Landing copy
 
 - Runtime: `src/content/landing.ts`
 - Human-editable mirror: `docs/marketing/landing-copy.md`
-- Keep wording identical; page is semantic HTML only (no marketing Tailwind).
+- Keep wording identical. Style with `DESIGN.md` tokens; do not rewrite copy to fit layout.
 
 ## Config
 

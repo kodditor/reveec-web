@@ -1,32 +1,169 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
+/*
+  Reveec design tokens.
+  Light mode is the only shipped theme. Values live as CSS variables so a later
+  dark theme can override the same names without renaming utilities.
+*/
+:root {
+  color-scheme: light;
+
+  --rv-paper: #fafaf7;
+  --rv-surface: #ffffff;
+  --rv-subtle: #f4f3ef;
+  --rv-ink: #1c1f24;
+  --rv-muted: #5b6270;
+  --rv-hairline: #e6e4de;
+
+  --rv-primary: #0f5c55;
+  --rv-primary-hover: #0b4a44;
+  --rv-primary-tint: #e3f0ee;
+  --rv-focus: #0f5c55;
+
+  /* Brand/status hues (icons, bars). Text variants are darkened for WCAG AA. */
+  --rv-status-pass: #1f7a4d;
+  --rv-status-pass-text: #17663f;
+  --rv-status-pass-bg: #e7f3ec;
+  --rv-status-pass-border: #b7d9c5;
+
+  --rv-status-flagged: #b7791f;
+  --rv-status-flagged-text: #7a4e0e;
+  --rv-status-flagged-bg: #f8f0e0;
+  --rv-status-flagged-border: #e4d0a4;
+
+  --rv-status-blocked: #a23b2a;
+  --rv-status-blocked-text: #8e3224;
+  --rv-status-blocked-bg: #f6e8e5;
+  --rv-status-blocked-border: #e0b8b0;
+
+  --rv-status-skipped: #8a8f98;
+  --rv-status-skipped-text: #5c616a;
+  --rv-status-skipped-bg: #eeeff1;
+  --rv-status-skipped-border: #d5d7db;
+
+  --rv-duration: 180ms;
+  --rv-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-paper: var(--rv-paper);
+  --color-surface: var(--rv-surface);
+  --color-subtle: var(--rv-subtle);
+  --color-ink: var(--rv-ink);
+  --color-muted: var(--rv-muted);
+  --color-hairline: var(--rv-hairline);
+
+  --color-primary: var(--rv-primary);
+  --color-primary-hover: var(--rv-primary-hover);
+  --color-primary-tint: var(--rv-primary-tint);
+  --color-focus: var(--rv-focus);
+
+  --color-status-pass: var(--rv-status-pass);
+  --color-status-pass-text: var(--rv-status-pass-text);
+  --color-status-pass-bg: var(--rv-status-pass-bg);
+  --color-status-pass-border: var(--rv-status-pass-border);
+
+  --color-status-flagged: var(--rv-status-flagged);
+  --color-status-flagged-text: var(--rv-status-flagged-text);
+  --color-status-flagged-bg: var(--rv-status-flagged-bg);
+  --color-status-flagged-border: var(--rv-status-flagged-border);
+
+  --color-status-blocked: var(--rv-status-blocked);
+  --color-status-blocked-text: var(--rv-status-blocked-text);
+  --color-status-blocked-bg: var(--rv-status-blocked-bg);
+  --color-status-blocked-border: var(--rv-status-blocked-border);
+
+  --color-status-skipped: var(--rv-status-skipped);
+  --color-status-skipped-text: var(--rv-status-skipped-text);
+  --color-status-skipped-bg: var(--rv-status-skipped-bg);
+  --color-status-skipped-border: var(--rv-status-skipped-border);
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader Variable", ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-display: 2.75rem;
+  --text-display--line-height: 1.15;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: 2.25rem;
+  --text-h1--line-height: 1.2;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: 1.75rem;
+  --text-h2--line-height: 1.25;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.35;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  --text-mono: 0.8125rem;
+  --text-mono--line-height: 1.45;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --shadow-soft: 0 8px 24px rgb(28 31 36 / 0.06);
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 72rem;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
+    background: var(--rv-paper);
+    color: var(--rv-ink);
   }
 
   body {
     margin: 0;
     min-width: 320px;
-    color: #1c1917;
-    background: #efe7d8;
+    background: var(--rv-paper);
+    color: var(--rv-ink);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
   }
 
   a {
     color: inherit;
   }
 
-  code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  :focus-visible {
+    outline: 2px solid var(--rv-focus);
+    outline-offset: 2px;
+  }
+
+  code,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
 }
 
-@utility font-display {
-  font-family: var(--font-display);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
