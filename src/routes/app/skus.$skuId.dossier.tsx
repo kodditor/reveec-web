@@ -2,12 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { StatusBadge } from "@/components/StatusBadge";
 import { fetchDossier } from "@/lib/api/client";
-import { requireActiveOrg } from "@/lib/auth/guards";
 
-export const Route = createFileRoute("/skus/$skuId/dossier")({
-  beforeLoad: ({ context }) => {
-    requireActiveOrg(context.auth);
-  },
+export const Route = createFileRoute("/app/skus/$skuId/dossier")({
   component: DossierPage,
 });
 
@@ -34,7 +30,7 @@ function DossierPage() {
     <div className="space-y-6">
       <header className="space-y-2">
         <Link
-          to="/skus/$skuId"
+          to="/app/skus/$skuId"
           params={{ skuId }}
           className="text-sm text-stone-500 no-underline hover:text-stone-800"
         >

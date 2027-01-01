@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Outlet, createRootRouteWithContext } from "@tanstack/react-router";
+import { Outlet, createRootRouteWithContext, useRouterState } from "@tanstack/react-router";
 import { AppShell } from "@/components/AppShell";
 import type { RouterContext } from "@/router";
 
@@ -17,12 +17,23 @@ export const Route = createRootRouteWithContext<RouterContext>()({
   component: RootLayout,
 });
 
+function isMarketingPath(pathname: string) {
+  return pathname === "/" || pathname.startsWith("/free-dossier");
+}
+
 function RootLayout() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const marketing = isMarketingPath(pathname);
+
   return (
     <QueryClientProvider client={queryClient}>
-      <AppShell>
+      {marketing ? (
         <Outlet />
-      </AppShell>
+      ) : (
+        <AppShell>
+          <Outlet />
+        </AppShell>
+      )}
     </QueryClientProvider>
   );
 }

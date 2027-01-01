@@ -2,12 +2,8 @@ import { useMutation } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { uploadIntake } from "@/lib/api/client";
-import { requireActiveOrg } from "@/lib/auth/guards";
 
-export const Route = createFileRoute("/upload")({
-  beforeLoad: ({ context }) => {
-    requireActiveOrg(context.auth);
-  },
+export const Route = createFileRoute("/app/upload")({
   component: UploadPage,
 });
 
@@ -102,7 +98,7 @@ function UploadPage() {
           ) : null}
           .{" "}
           <Link
-            to="/skus/$skuId"
+            to="/app/skus/$skuId"
             params={{ skuId: "sku_8537_01" }}
             className="font-medium underline"
           >

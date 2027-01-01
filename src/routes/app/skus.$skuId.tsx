@@ -4,13 +4,9 @@ import { BomTable } from "@/components/BomTable";
 import { StageTimeline } from "@/components/StageTimeline";
 import { StatusBadge } from "@/components/StatusBadge";
 import { fetchSkuDetail } from "@/lib/api/client";
-import { requireActiveOrg } from "@/lib/auth/guards";
 import { useRunEvents } from "@/lib/sse/useRunEvents";
 
-export const Route = createFileRoute("/skus/$skuId")({
-  beforeLoad: ({ context }) => {
-    requireActiveOrg(context.auth);
-  },
+export const Route = createFileRoute("/app/skus/$skuId")({
   component: SkuDetailPage,
 });
 
@@ -42,7 +38,7 @@ function SkuDetailPage() {
   return (
     <div className="space-y-8">
       <header className="space-y-3">
-        <Link to="/" className="text-sm text-stone-500 no-underline hover:text-stone-800">
+        <Link to="/app" className="text-sm text-stone-500 no-underline hover:text-stone-800">
           ← Workspace
         </Link>
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -77,7 +73,7 @@ function SkuDetailPage() {
             <span>Potential RVC TV {data.rvcTvPotential.toFixed(1)}%</span>
           ) : null}
           <Link
-            to="/skus/$skuId/dossier"
+            to="/app/skus/$skuId/dossier"
             params={{ skuId: data.id }}
             className="font-medium text-[#0f2a2e] underline-offset-2 hover:underline"
           >

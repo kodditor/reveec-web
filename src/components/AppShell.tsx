@@ -16,7 +16,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <MockBanner />
       <header className="border-b border-stone-900/10 bg-[#0f2a2e]/[0.92] text-[#f4efe4] backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link to="/" className="group flex items-baseline gap-2 no-underline">
+          <Link to="/app" className="group flex items-baseline gap-2 no-underline">
             <span className="font-display text-2xl tracking-tight text-[#f4efe4]">
               {config.app.name}
             </span>
@@ -27,13 +27,13 @@ export function AppShell({ children }: { children: ReactNode }) {
           {!isAuthPage ? (
             <nav className="flex items-center gap-3 text-sm sm:gap-4">
               <Link
-                to="/"
+                to="/app"
                 className="text-[#d7e4e1] no-underline hover:text-white [&.active]:text-white [&.active]:underline [&.active]:underline-offset-4"
               >
                 Workspace
               </Link>
               <Link
-                to="/upload"
+                to="/app/upload"
                 className="rounded-md bg-[#c4a35a] px-3 py-1.5 font-medium text-[#132428] no-underline hover:bg-[#d4b56a]"
               >
                 Upload
@@ -46,8 +46,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <>
                   <OrganizationSwitcher
                     hidePersonal
-                    afterSelectOrganizationUrl="/"
-                    afterCreateOrganizationUrl="/"
+                    afterSelectOrganizationUrl="/app"
+                    afterCreateOrganizationUrl="/app"
                     appearance={{
                       elements: {
                         rootBox: "flex items-center",
