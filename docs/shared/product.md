@@ -1,60 +1,71 @@
-# Product
+<!--
+  CANONICAL: kodditor/reveec-core (docs/shared/)
+  MIRRORED TO: kodditor/reveec-web (docs/shared/)
+  Do not edit the web copy as source of truth — change core, then mirror.
+-->
 
-## One-liner
+# Product — Reveec
 
-**Reveec** (from **RVC** — Regional Value Content) is a USMCA / CUSMA origin-qualification service for small and mid-size US customs brokers and their importer clients.
+## What it is
 
-## Problem
+**Reveec** (name derived from **RVC**, Regional Value Content) is a **USMCA / CUSMA origin-qualification service** for small and mid-size **US customs brokers** and their **importer clients**.
 
-Claiming preferential duty under USMCA (`SPI S` / `S+` on CBP Form 7501) is a self-certified legal assertion. Brokers must collect BOMs and supplier certificates, apply HTSUS General Note 11 product-specific rules (tariff shift + RVC), and retain an audit-ready dossier for five years. Spreadsheets do not scale when supplier certs expire, HS codes change, or CBP issues Form 28 requests.
+A broker uploads a client's **bill of materials (BOM)** plus supporting **supplier documents (PDFs)**. Reveec:
 
-## Solution
+1. Resolves the **product-specific rule of origin** from **HTSUS General Note 11 (GN 11)**
+2. Runs **tariff-shift** and **RVC** tests as separate engines
+3. Applies **modifiers** (de minimis 10% per 19 CFR Part 182 Appendix A §11, accumulation, etc.)
+4. Produces an **audit-ready qualification dossier**
+5. Produces the **9 certification data elements** required by **19 CFR §182.12**
+6. Supports **5-year recordkeeping** under **§182.15 / §182.21**
 
-A broker uploads a client's bill of materials (BOM) plus supplier documents (PDFs). The backend (`reveec-core`) resolves the rule of origin from HTSUS General Note 11, runs tariff-shift and RVC tests through a staged pipeline, and produces:
+## Positioning guardrail
 
-1. An **audit-ready qualification dossier** (PDF/Excel with stage audit notes and citations).
-2. The **9 certification data elements** of **19 CFR § 182.12**.
+Reveec does **not** sign Certifications of Origin and does **not** sell legal advice. Every run emits one of three states:
 
-Stages re-run **reactively** when the broker edits inputs (HS correction, new supplier PDF, price edit, attestation, GN 11 rule bump).
+| State                            | Meaning                                                                            |
+| -------------------------------- | ---------------------------------------------------------------------------------- |
+| **PASS**                         | Deterministic GN 11 satisfaction + valid supplier evidence                         |
+| **FAIL**                         | Deterministic failure of shift (beyond de minimis) and RVC thresholds              |
+| **BROKER VERIFICATION REQUIRED** | Ambiguity, special regime, missing HS, Criterion D, etc. — licensed broker decides |
 
-## Pipeline (backend; UI must surface results)
+The licensed customs broker reviews citations and signs.
 
-```
-IntakeNormalizer
-  → RuleResolver
-  → EvidenceLinker
-  → TariffShiftEngine
-  → RvcEngine
-  → AstEvaluator
-  → ModifierEngine
-  → VerdictSynthesizer
-  → DossierAssembler
-```
+## Customers
 
-Each stage returns a `StageResult` with `status` (`PASS` | `FLAGGED` | `BLOCKED` | `SKIPPED`), `flags`, and `auditNotes`. See [ux/stage-states.md](./ux/stage-states.md) and [api-contract.md](./api-contract.md).
+| Segment       | Role                      | Notes                                            |
+| ------------- | ------------------------- | ------------------------------------------------ |
+| **Primary**   | Customs broker workspaces | Multi-client BOM workflows, white-label dossiers |
+| **Secondary** | Direct importers          | Per-product qualification                        |
 
-## Customers & pricing
+## Offer & pricing
 
-| Segment         | Offer              | Price                                               |
-| --------------- | ------------------ | --------------------------------------------------- |
-| **Primary**     | Broker workspaces  | **$399 / mo**                                       |
-| **Secondary**   | Direct importers   | **$499 / product**                                  |
-| **Acquisition** | First dossier free | **24h turnaround** (owner hand-delivery in phase 1) |
+| Offer                  | Price                        | Notes                         |
+| ---------------------- | ---------------------------- | ----------------------------- |
+| Broker workspace       | **$399 / month**             | Primary plan                  |
+| Direct importer        | **$499 / product**           | Secondary                     |
+| First dossier          | **Free**, **24h turnaround** | Concierge / acquisition wedge |
+| Consultant alternative | **$4,500–$8,500 / product**  | Competitive framing           |
 
-## Positioning guardrails
+Domain guide MVP pricing note also mentions a pilot band around **$299–$399/mo**; product pricing above is the owner’s current offer sheet for Reveec.
 
-- Deterministic legal math lives in the backend; the UI never invents citations or RVC numbers.
-- Verdict model for brokers: **PASS** / **FAIL** / **BROKER VERIFICATION REQUIRED** (plus transient **RUNNING** / **NOT_STARTED** in the UI).
-- Soft-flag philosophy: missing supplier certs should not hard-block the whole pipeline; components are conservatively treated as non-originating (VNM) so the broker sees current RVC **and** potential uplift.
-- Licensed broker remains responsible for review and certification; Reveec is a qualification engine + dossier assistant, not a substitute for the broker's professional judgment.
+## Why now (Dec 2026 trade context)
 
-## Hosting
+From the USMCA 80/20 domain guide (verified Dec 2026 context):
 
-- Web app: `https://reveec.kodditor.co` (this repo, Cloudflare).
-- API: same origin `https://reveec.kodditor.co/api/*` (`reveec-core`).
+1. **July 1, 2026** — US declined a 16-year extension at the Article 34.7 Joint Review → **annual joint reviews through July 1, 2036** (treaty remains in force; origin scrutiny elevated).
+2. **July 24, 2026** — Section 122 tariffs expired; USTR imposed new **Section 301** tariffs (**10% or 12.5%**) on many partners alongside Section 232 / 338 pressure.
+3. **December 25, 2026** — CBP updated interim USMCA implementing instructions, reinforcing documentary verification on SPI `S` claims.
 
-## Out of scope for early product
+Qualification became a recurring annual broker workflow, not a one-off spreadsheet chore.
 
-- Full automotive LVC / steel-aluminum regimes and textile yarn-forward rules (flag for broker verification).
-- Auth, billing, and multi-tenant polish (documented seams; built after paying pilot).
-- Automated CBP filing.
+## Hosting (near-term)
+
+Serve under the owner’s **kodditor.co** domain on Cloudflare:
+
+- Recommended: web app at **`reveec.kodditor.co`**, API at **`reveec.kodditor.co/api/*`** (same-origin).
+- See [deployment.md](./deployment.md). Do not deploy from this scaffold until explicitly requested.
+
+## Sibling frontend
+
+Frontend lives in **`kodditor/reveec-web`** (Vite + React + TanStack Router): broker workspace, BOM editor, live stage status. API contract: [api.md](./api.md).

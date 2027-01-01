@@ -3,8 +3,9 @@
  * Sync docs/shared/ from the canonical copy in kodditor/reveec-core.
  *
  * Resolution order:
- *   1. Sibling checkout at ../reveec-core/docs/shared (or REVEEC_CORE_PATH)
- *   2. GitHub Contents API (needs REVEEC_DOCS_TOKEN or GITHUB_TOKEN for private repos)
+ *   1. Checkout at REVEEC_CORE_PATH, then /agent/repos/reveec-core, then ../reveec-core
+ *   2. GitHub Contents API (REVEEC_DOCS_TOKEN or GITHUB_TOKEN)
+ *        optional REVEEC_CORE_REF (default: main) selects branch/tag/SHA
  *
  * Usage:
  *   node scripts/docs-sync.mjs           # write into docs/shared
@@ -104,11 +105,16 @@ async function copyTree(fromDir, toDir) {
 }
 
 async function resolveSiblingShared() {
-  const coreRoot = process.env.REVEEC_CORE_PATH
-    ? path.resolve(process.env.REVEEC_CORE_PATH)
-    : path.resolve(ROOT, "..", "reveec-core");
-  const shared = path.join(coreRoot, "docs", "shared");
-  if (await exists(shared)) {
+  const candidates = [
+    process.env.REVEEC_CORE_PATH ? path.resolve(process.env.REVEEC_CORE_PATH) : null,
+    "/agent/repos/reveec-core",
+    path.resolve(ROOT, "..", "reveec-core"),
+    path.resolve(ROOT, "..", "..", "reveec-core"),
+  ].filter(Boolean);
+
+  for (const coreRoot of candidates) {
+    const shared = path.join(coreRoot, "docs", "shared");
+    if (!(await exists(shared))) continue;
     const s = await stat(shared);
     if (s.isDirectory()) {
       return { kind: "sibling", dir: shared, coreRoot };
@@ -138,7 +144,8 @@ async function downloadGithubShared(destDir) {
     return { ok: false, reason: "no-token" };
   }
 
-  const rootUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${REMOTE_PATH}`;
+  const ref = process.env.REVEEC_CORE_REF || "main";
+  const rootUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${REMOTE_PATH}?ref=${encodeURIComponent(ref)}`;
   const { status, json } = await githubGetJson(rootUrl, token);
   if (status === 404 || !json) {
     return { ok: false, reason: "missing-remote" };
@@ -191,7 +198,8 @@ async function materializeCanonical(tempDir) {
 
   const remote = await downloadGithubShared(tempDir);
   if (remote.ok) {
-    return { ok: true, source: "github:kodditor/reveec-core/docs/shared" };
+    const ref = process.env.REVEEC_CORE_REF || "main";
+    return { ok: true, source: `github:kodditor/reveec-core/docs/shared@${ref}` };
   }
   return { ok: false, reason: remote.reason };
 }
@@ -210,8 +218,9 @@ async function main() {
         process.exit(0);
       }
       if (result.reason === "missing-remote") {
+        const ref = process.env.REVEEC_CORE_REF || "main";
         console.warn(
-          "[docs:sync] SKIP: kodditor/reveec-core has no docs/shared yet. Keeping provisional local copy.",
+          `[docs:sync] SKIP: kodditor/reveec-core@${ref} has no docs/shared yet. Keeping local mirror.`,
         );
         process.exit(0);
       }
