@@ -13,3 +13,5 @@ Before implementing or changing features in this repository:
 4. Do not invent API shapes — use `docs/api-contract.md` and `src/lib/api/schemas.ts`, and mark drift in `docs/open-questions.md`.
 5. Do not deploy; do not add real auth providers without an ADR.
 6. Preserve mock labeling until `VITE_USE_MOCK=false` is intentionally enabled against `reveec-core`.
+
+7. Shared contracts with the backend live in `docs/shared/` (canonical in `reveec-core`). Do not diverge; coordinate mirrors when changing API, auth, SSE, or routing.

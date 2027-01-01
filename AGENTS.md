@@ -2,6 +2,11 @@
 
 You are working in **`kodditor/reveec-web`**, the React frontend for Reveec (USMCA / CUSMA origin qualification for customs brokers).
 
+## Shared docs with core
+
+Canonical shared contracts live in **`docs/shared/`**, sourced from **`kodditor/reveec-core`**.
+Do not invent divergent API/auth/SSE/routing docs. If you must change shared content, update core first (or in the same change set) and keep paths identical for the drift checker.
+
 ## Mandatory first step
 
 1. Read **`docs/README.md`** and the linked docs relevant to your task (`product.md`, `ux/`, `architecture.md`, `api-contract.md`, `conventions.md`).
