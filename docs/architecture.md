@@ -39,11 +39,11 @@ Canonical contract: [`docs/shared/sse.md`](./shared/sse.md).
 
 `GET {api.basePath}/runs/:runId/events`
 
-| Event | Payload |
-| --- | --- |
-| `stage` | Full `StageResult` JSON |
-| `run` | `{ id?, type, runId, at?, data: { status, verdict?, message? } }` |
-| `heartbeat` | `{ id?, type, runId?, at?, data: { ts } }` |
+| Event       | Payload                                                           |
+| ----------- | ----------------------------------------------------------------- |
+| `stage`     | Full `StageResult` JSON                                           |
+| `run`       | `{ id?, type, runId, at?, data: { status, verdict?, message? } }` |
+| `heartbeat` | `{ id?, type, runId?, at?, data: { ts } }`                        |
 
 `useRunEvents` reconnects with Last-Event-ID and patches `["sku", skuId]` query data. Mock mode uses `MockRunEventSource`.
 
