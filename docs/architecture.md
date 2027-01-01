@@ -46,11 +46,11 @@ Marketing routes (`/`, `/free-dossier`) render **without** `AppShell`. Workspace
 
 ## Auth & routing
 
-| Path                  | Guard                                  |
-| --------------------- | -------------------------------------- |
+| Path                   | Guard                                  |
+| ---------------------- | -------------------------------------- |
 | `/sign-in`, `/sign-up` | Public; redirect if already authed+org |
-| `/org`                | Signed in; pick/create Organization    |
-| `/app`, `/app/*`      | Require active org                     |
+| `/org`                 | Signed in; pick/create Organization    |
+| `/app`, `/app/*`       | Require active org                     |
 
 Router context carries `auth` from `useRouterAuth()`. API calls use `credentials: "include"` for same-origin Clerk cookies.
 
