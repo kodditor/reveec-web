@@ -9,6 +9,7 @@
 ## TypeScript / React
 
 - Strict TS; Zod at API/SSE boundaries.
+- UI follows root `DESIGN.md` and `src/components/ui`.
 - Env only through `src/config.ts`.
 - TanStack Query for server state; SSE updates the cache (no poll loops).
 

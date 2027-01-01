@@ -4,7 +4,7 @@ Routes live under `src/routes/`. Marketing is public; workspace is Clerk-guarded
 
 ## Landing — `/` (public)
 
-**Purpose:** Product marketing. **Copy only** — unstyled semantic HTML.
+**Purpose:** Product marketing. Styled with `DESIGN.md`. Copy stays in the content module.
 
 **Source:** `src/content/landing.ts` (runtime) ↔ `docs/marketing/landing-copy.md` (editable mirror).
 

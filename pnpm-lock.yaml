@@ -11,6 +11,15 @@ importers:
       '@clerk/react':
         specifier: ^6.22.4
         version: 6.22.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@fontsource-variable/geist':
+        specifier: ^6.0.2
+        version: 6.0.2
+      '@fontsource-variable/geist-mono':
+        specifier: ^6.0.2
+        version: 6.0.2
+      '@fontsource-variable/newsreader':
+        specifier: ^6.0.3
+        version: 6.0.3
       '@tanstack/react-query':
         specifier: ^5.90.12
         version: 5.109.0(@types/react@19.3.4)(react@19.3.1)
@@ -492,6 +501,15 @@ packages:
 
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
+
+  '@fontsource-variable/geist-mono@6.0.2':
+    resolution: {integrity: sha512-RP9ishAvx0A6oybL9Xw+r/BmeQH7uxGfstap9KNO9UkXc4Ces+yRRoO8vW+GgFl3juKSOE0rqUGarwi07ymJPw==}
+
+  '@fontsource-variable/geist@6.0.2':
+    resolution: {integrity: sha512-3yIXCMJPy8zaLUpfw8CryHR5iM+QsVJ56BkYwpU603p3d/9m8IigayEo14uWswYzgs13+pZ3Z22BHyWCj/AdXA==}
+
+  '@fontsource-variable/newsreader@6.0.3':
+    resolution: {integrity: sha512-Fnlorab32O2xWW3mfOSOHkgKdWSNQiXZmtFu6gSnStET/n8AdLNe0VV7SJOj84xpqExI7WJj33VZlrgkv3IO9A==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2483,6 +2501,12 @@ snapshots:
       tabbable: 6.5.3
 
   '@floating-ui/utils@0.2.13': {}
+
+  '@fontsource-variable/geist-mono@6.0.2': {}
+
+  '@fontsource-variable/geist@6.0.2': {}
+
+  '@fontsource-variable/newsreader@6.0.3': {}
 
   '@img/colour@1.1.0': {}
 

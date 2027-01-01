@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteRouteImport } from './routes/app/route'
+import { Route as DesignRouteImport } from './routes/design'
 import { Route as FreeDossierRouteImport } from './routes/free-dossier'
 import { Route as OrgRouteImport } from './routes/org'
 import { Route as SignInRouteImport } from './routes/sign-in'
@@ -28,6 +29,11 @@ const IndexRoute = IndexRouteImport.update({
 const AppRouteRoute = AppRouteRouteImport.update({
   id: '/app',
   path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignRoute = DesignRouteImport.update({
+  id: '/design',
+  path: '/design',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FreeDossierRoute = FreeDossierRouteImport.update({
@@ -74,6 +80,7 @@ const AppSkusSkuIdDossierRoute = AppSkusSkuIdDossierRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteRouteWithChildren
+  '/design': typeof DesignRoute
   '/free-dossier': typeof FreeDossierRoute
   '/org': typeof OrgRoute
   '/sign-in': typeof SignInRoute
@@ -85,6 +92,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/design': typeof DesignRoute
   '/free-dossier': typeof FreeDossierRoute
   '/org': typeof OrgRoute
   '/sign-in': typeof SignInRoute
@@ -98,6 +106,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/app': typeof AppRouteRouteWithChildren
+  '/design': typeof DesignRoute
   '/free-dossier': typeof FreeDossierRoute
   '/org': typeof OrgRoute
   '/sign-in': typeof SignInRoute
@@ -112,6 +121,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/app'
+    | '/design'
     | '/free-dossier'
     | '/org'
     | '/sign-in'
@@ -123,6 +133,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/design'
     | '/free-dossier'
     | '/org'
     | '/sign-in'
@@ -135,6 +146,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/app'
+    | '/design'
     | '/free-dossier'
     | '/org'
     | '/sign-in'
@@ -148,6 +160,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRouteRoute: typeof AppRouteRouteWithChildren
+  DesignRoute: typeof DesignRoute
   FreeDossierRoute: typeof FreeDossierRoute
   OrgRoute: typeof OrgRoute
   SignInRoute: typeof SignInRoute
@@ -168,6 +181,13 @@ declare module '@tanstack/react-router' {
       path: '/app'
       fullPath: '/app'
       preLoaderRoute: typeof AppRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/design': {
+      id: '/design'
+      path: '/design'
+      fullPath: '/design'
+      preLoaderRoute: typeof DesignRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/free-dossier': {
@@ -260,6 +280,7 @@ const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRouteRoute: AppRouteRouteWithChildren,
+  DesignRoute: DesignRoute,
   FreeDossierRoute: FreeDossierRoute,
   OrgRoute: OrgRoute,
   SignInRoute: SignInRoute,

@@ -1,3 +1,6 @@
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "@fontsource-variable/newsreader";
 import { RouterProvider } from "@tanstack/react-router";
 import { StrictMode, useMemo } from "react";
 import { createRoot } from "react-dom/client";
@@ -11,7 +14,7 @@ function App() {
 
   if (!auth.isLoaded) {
     return (
-      <div className="grid min-h-screen place-items-center bg-[#efe7d8] text-stone-700">
+      <div className="grid min-h-screen place-items-center bg-paper text-muted">
         Loading session…
       </div>
     );
