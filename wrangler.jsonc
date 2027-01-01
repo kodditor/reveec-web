@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "reveec-web",
+  "compatibility_date": "2027-01-01",
+  "workers_dev": true,
+  // SPA static assets on Cloudflare Workers (not Pages).
+  // Production API lives at same origin under /api/* via reveec-core routing.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+  },
+}

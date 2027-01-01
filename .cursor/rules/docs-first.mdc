@@ -1,0 +1,15 @@
+---
+description: Reveec web agents must treat docs/ as source of truth
+alwaysApply: true
+---
+
+# Docs-first rule
+
+Before implementing or changing features in this repository:
+
+1. Read `docs/README.md` and the docs relevant to the task.
+2. Follow `AGENTS.md` at the repo root.
+3. Keep `docs/` updated when product, UX, API expectations, architecture, or decisions change.
+4. Do not invent API shapes — use `docs/api-contract.md` and `src/lib/api/schemas.ts`, and mark drift in `docs/open-questions.md`.
+5. Do not deploy; do not add real auth providers without an ADR.
+6. Preserve mock labeling until `VITE_USE_MOCK=false` is intentionally enabled against `reveec-core`.
