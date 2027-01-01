@@ -1,8 +1,24 @@
 # Screens
 
-Skeleton routes live under `src/routes/`. Auth is not enforced yet.
+Routes live under `src/routes/`. Marketing is public; workspace is Clerk-guarded under `/app`.
 
-## Workspace home — `/`
+## Landing — `/` (public)
+
+**Purpose:** Product marketing. **Copy only** — unstyled semantic HTML.
+
+**Source:** `src/content/landing.ts` (runtime) ↔ `docs/marketing/landing-copy.md` (editable mirror).
+
+**Shows:** Hero, problem, how it works, dossier contents, brokers, pricing, free-dossier offer, FAQ, footer.
+
+**CTAs:** Get a free dossier → `/free-dossier`; Sign in → `/sign-in`.
+
+## Free dossier request — `/free-dossier` (public)
+
+**Purpose:** Lead capture for the first free dossier.
+
+**Shows:** Name, work email, brokerage, short product/BOM note. Submit is a TODO → future `POST /api/v1/leads`.
+
+## Workspace home — `/app`
 
 **Purpose:** List client SKUs and qualification status for the broker firm.
 
@@ -16,7 +32,7 @@ Skeleton routes live under `src/routes/`. Auth is not enforced yet.
 
 **Mock:** `mockWorkspace` in `src/lib/mock/data.ts`.
 
-## SKU detail — `/skus/$skuId`
+## SKU detail — `/app/skus/$skuId`
 
 **Purpose:** Single qualification case file.
 
@@ -27,11 +43,9 @@ Skeleton routes live under `src/routes/`. Auth is not enforced yet.
 - Link to dossier
 - **BOM table:** line, part, HS, origin claim, cert present, originating treatment, unit cost, notes
 - **Documents:** BOM/certs with filename, kind, status, sha256, uploaded time
-- **Pipeline stage timeline:** ordered `StageResult`s with status, flags (code, severity, message, remediation, citation), expandable audit notes, duration; re-run banner when `isRerunning`
+- **Pipeline stage timeline:** ordered `StageResult`s with status, flags, expandable audit notes, duration; re-run banner when `isRerunning`
 
-**Future:** Inline HS/price editors, attestation checkboxes, document upload dropzone.
-
-## Upload — `/upload`
+## Upload — `/app/upload`
 
 **Purpose:** Start a new qualification job.
 
@@ -41,7 +55,7 @@ Skeleton routes live under `src/routes/`. Auth is not enforced yet.
 - BOM file input; multi PDF input
 - Submit → mock/live job acceptance message + link into sample/real SKU
 
-## Dossier — `/skus/$skuId/dossier`
+## Dossier — `/app/skus/$skuId/dossier`
 
 **Purpose:** View/download audit pack and § 182.12 elements.
 
@@ -53,4 +67,5 @@ Skeleton routes live under `src/routes/`. Auth is not enforced yet.
 
 ## Auth screens
 
-**Not built.** Leave seam in `src/lib/auth/seam.ts`. Future: sign-in, invite, workspace switcher.
+- `/sign-in`, `/sign-up` — Clerk magic-link
+- `/org` — choose / create Organization (required before `/app`)

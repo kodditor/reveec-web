@@ -10,16 +10,29 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteRouteImport } from './routes/app/route'
+import { Route as FreeDossierRouteImport } from './routes/free-dossier'
 import { Route as OrgRouteImport } from './routes/org'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SignUpRouteImport } from './routes/sign-up'
-import { Route as UploadRouteImport } from './routes/upload'
-import { Route as SkusSkuIdRouteImport } from './routes/skus.$skuId'
-import { Route as SkusSkuIdDossierRouteImport } from './routes/skus.$skuId.dossier'
+import { Route as AppIndexRouteImport } from './routes/app/index'
+import { Route as AppUploadRouteImport } from './routes/app/upload'
+import { Route as AppSkusSkuIdRouteImport } from './routes/app/skus.$skuId'
+import { Route as AppSkusSkuIdDossierRouteImport } from './routes/app/skus.$skuId.dossier'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRouteRoute = AppRouteRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreeDossierRoute = FreeDossierRouteImport.update({
+  id: '/free-dossier',
+  path: '/free-dossier',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrgRoute = OrgRouteImport.update({
@@ -37,87 +50,108 @@ const SignUpRoute = SignUpRouteImport.update({
   path: '/sign-up',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UploadRoute = UploadRouteImport.update({
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppUploadRoute = AppUploadRouteImport.update({
   id: '/upload',
   path: '/upload',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRouteRoute,
 } as any)
-const SkusSkuIdRoute = SkusSkuIdRouteImport.update({
+const AppSkusSkuIdRoute = AppSkusSkuIdRouteImport.update({
   id: '/skus/$skuId',
   path: '/skus/$skuId',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRouteRoute,
 } as any)
-const SkusSkuIdDossierRoute = SkusSkuIdDossierRouteImport.update({
+const AppSkusSkuIdDossierRoute = AppSkusSkuIdDossierRouteImport.update({
   id: '/dossier',
   path: '/dossier',
-  getParentRoute: () => SkusSkuIdRoute,
+  getParentRoute: () => AppSkusSkuIdRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteRouteWithChildren
+  '/free-dossier': typeof FreeDossierRoute
   '/org': typeof OrgRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
-  '/upload': typeof UploadRoute
-  '/skus/$skuId': typeof SkusSkuIdRouteWithChildren
-  '/skus/$skuId/dossier': typeof SkusSkuIdDossierRoute
+  '/app/upload': typeof AppUploadRoute
+  '/app/': typeof AppIndexRoute
+  '/app/skus/$skuId': typeof AppSkusSkuIdRouteWithChildren
+  '/app/skus/$skuId/dossier': typeof AppSkusSkuIdDossierRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/free-dossier': typeof FreeDossierRoute
   '/org': typeof OrgRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
-  '/upload': typeof UploadRoute
-  '/skus/$skuId': typeof SkusSkuIdRouteWithChildren
-  '/skus/$skuId/dossier': typeof SkusSkuIdDossierRoute
+  '/app/upload': typeof AppUploadRoute
+  '/app': typeof AppIndexRoute
+  '/app/skus/$skuId': typeof AppSkusSkuIdRouteWithChildren
+  '/app/skus/$skuId/dossier': typeof AppSkusSkuIdDossierRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRouteRouteWithChildren
+  '/free-dossier': typeof FreeDossierRoute
   '/org': typeof OrgRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
-  '/upload': typeof UploadRoute
-  '/skus/$skuId': typeof SkusSkuIdRouteWithChildren
-  '/skus/$skuId/dossier': typeof SkusSkuIdDossierRoute
+  '/app/upload': typeof AppUploadRoute
+  '/app/': typeof AppIndexRoute
+  '/app/skus/$skuId': typeof AppSkusSkuIdRouteWithChildren
+  '/app/skus/$skuId/dossier': typeof AppSkusSkuIdDossierRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/app'
+    | '/free-dossier'
     | '/org'
     | '/sign-in'
     | '/sign-up'
-    | '/upload'
-    | '/skus/$skuId'
-    | '/skus/$skuId/dossier'
+    | '/app/upload'
+    | '/app/'
+    | '/app/skus/$skuId'
+    | '/app/skus/$skuId/dossier'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/free-dossier'
     | '/org'
     | '/sign-in'
     | '/sign-up'
-    | '/upload'
-    | '/skus/$skuId'
-    | '/skus/$skuId/dossier'
+    | '/app/upload'
+    | '/app'
+    | '/app/skus/$skuId'
+    | '/app/skus/$skuId/dossier'
   id:
     | '__root__'
     | '/'
+    | '/app'
+    | '/free-dossier'
     | '/org'
     | '/sign-in'
     | '/sign-up'
-    | '/upload'
-    | '/skus/$skuId'
-    | '/skus/$skuId/dossier'
+    | '/app/upload'
+    | '/app/'
+    | '/app/skus/$skuId'
+    | '/app/skus/$skuId/dossier'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRouteRoute: typeof AppRouteRouteWithChildren
+  FreeDossierRoute: typeof FreeDossierRoute
   OrgRoute: typeof OrgRoute
   SignInRoute: typeof SignInRoute
   SignUpRoute: typeof SignUpRoute
-  UploadRoute: typeof UploadRoute
-  SkusSkuIdRoute: typeof SkusSkuIdRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -127,6 +161,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free-dossier': {
+      id: '/free-dossier'
+      path: '/free-dossier'
+      fullPath: '/free-dossier'
+      preLoaderRoute: typeof FreeDossierRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/org': {
@@ -150,49 +198,72 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignUpRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/upload': {
-      id: '/upload'
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/upload': {
+      id: '/app/upload'
       path: '/upload'
-      fullPath: '/upload'
-      preLoaderRoute: typeof UploadRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/app/upload'
+      preLoaderRoute: typeof AppUploadRouteImport
+      parentRoute: typeof AppRouteRoute
     }
-    '/skus/$skuId': {
-      id: '/skus/$skuId'
+    '/app/skus/$skuId': {
+      id: '/app/skus/$skuId'
       path: '/skus/$skuId'
-      fullPath: '/skus/$skuId'
-      preLoaderRoute: typeof SkusSkuIdRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/app/skus/$skuId'
+      preLoaderRoute: typeof AppSkusSkuIdRouteImport
+      parentRoute: typeof AppRouteRoute
     }
-    '/skus/$skuId/dossier': {
-      id: '/skus/$skuId/dossier'
+    '/app/skus/$skuId/dossier': {
+      id: '/app/skus/$skuId/dossier'
       path: '/dossier'
-      fullPath: '/skus/$skuId/dossier'
-      preLoaderRoute: typeof SkusSkuIdDossierRouteImport
-      parentRoute: typeof SkusSkuIdRoute
+      fullPath: '/app/skus/$skuId/dossier'
+      preLoaderRoute: typeof AppSkusSkuIdDossierRouteImport
+      parentRoute: typeof AppSkusSkuIdRoute
     }
   }
 }
 
-interface SkusSkuIdRouteChildren {
-  SkusSkuIdDossierRoute: typeof SkusSkuIdDossierRoute
+interface AppSkusSkuIdRouteChildren {
+  AppSkusSkuIdDossierRoute: typeof AppSkusSkuIdDossierRoute
 }
 
-const SkusSkuIdRouteChildren: SkusSkuIdRouteChildren = {
-  SkusSkuIdDossierRoute: SkusSkuIdDossierRoute,
+const AppSkusSkuIdRouteChildren: AppSkusSkuIdRouteChildren = {
+  AppSkusSkuIdDossierRoute: AppSkusSkuIdDossierRoute,
 }
 
-const SkusSkuIdRouteWithChildren = SkusSkuIdRoute._addFileChildren(
-  SkusSkuIdRouteChildren,
+const AppSkusSkuIdRouteWithChildren = AppSkusSkuIdRoute._addFileChildren(
+  AppSkusSkuIdRouteChildren,
+)
+
+interface AppRouteRouteChildren {
+  AppUploadRoute: typeof AppUploadRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppSkusSkuIdRoute: typeof AppSkusSkuIdRouteWithChildren
+}
+
+const AppRouteRouteChildren: AppRouteRouteChildren = {
+  AppUploadRoute: AppUploadRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppSkusSkuIdRoute: AppSkusSkuIdRouteWithChildren,
+}
+
+const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
+  AppRouteRouteChildren,
 )
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRouteRoute: AppRouteRouteWithChildren,
+  FreeDossierRoute: FreeDossierRoute,
   OrgRoute: OrgRoute,
   SignInRoute: SignInRoute,
   SignUpRoute: SignUpRoute,
-  UploadRoute: UploadRoute,
-  SkusSkuIdRoute: SkusSkuIdRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

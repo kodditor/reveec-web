@@ -1,5 +1,5 @@
 import { CreateOrganization, OrganizationList } from "@clerk/react";
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute, redirect } from "@tanstack/react-router";
 import config from "@/config";
 import { requireSignedIn } from "@/lib/auth/guards";
 
@@ -7,7 +7,7 @@ export const Route = createFileRoute("/org")({
   beforeLoad: ({ context }) => {
     requireSignedIn(context.auth);
     if (context.auth.orgId && !context.auth.authBypass) {
-      // Already has an active org — workspace home will load.
+      throw redirect({ to: "/app" });
     }
   },
   component: OrgPage,
@@ -20,7 +20,7 @@ function OrgPage() {
         <h1 className="font-display text-3xl">Organization (bypass)</h1>
         <p className="text-stone-600">
           Using mock org <code>pacific-customs</code>.{" "}
-          <Link to="/" className="underline">
+          <Link to="/app" className="underline">
             Continue to workspace
           </Link>
         </p>
@@ -38,13 +38,13 @@ function OrgPage() {
         </p>
         <OrganizationList
           hidePersonal
-          afterCreateOrganizationUrl="/"
-          afterSelectOrganizationUrl="/"
+          afterCreateOrganizationUrl="/app"
+          afterSelectOrganizationUrl="/app"
         />
       </div>
       <div className="flex-1 space-y-3">
         <h2 className="font-display text-xl">Create organization</h2>
-        <CreateOrganization afterCreateOrganizationUrl="/" skipInvitationScreen />
+        <CreateOrganization afterCreateOrganizationUrl="/app" skipInvitationScreen />
       </div>
     </div>
   );
