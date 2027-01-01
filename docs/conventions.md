@@ -1,37 +1,36 @@
 # Conventions
 
-## Docs first
+## Docs
 
-- Read `docs/` before implementing features.
-- Update docs in the same PR when UX, API expectations, or architecture change.
-- Prefer linking to existing docs over duplicating long explanations in code comments.
+- Shared docs: only via `pnpm docs:sync` from `reveec-core`.
+- Web-only docs: update in the same PR as code.
+- ADRs under `docs/decisions/` for durable choices.
 
 ## TypeScript / React
 
-- Strict TypeScript; no `any` unless isolated and justified.
-- Validate external data with Zod at the API boundary.
-- Prefer TanStack Query for server state; avoid premature global stores.
-- Keep components presentational when possible; data loading in route components is fine for now.
+- Strict TS; Zod at API/SSE boundaries.
+- Env only through `src/config.ts`.
+- TanStack Query for server state; SSE updates the cache (no poll loops).
 
-## Mock data
+## Tooling
 
-- All fixtures live under `src/lib/mock/` and must be labeled **mock** in UI (`MockBanner`) and comments.
-- Default to mock mode so the app runs without `reveec-core`.
-- Do not silently mix mock and live data in one view.
+```bash
+pnpm lint           # oxlint
+pnpm format         # oxfmt
+pnpm format:check   # oxfmt --check
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm docs:sync
+pnpm docs:sync:check
+```
 
-## Styling
+## Auth
 
-- Tailwind utility classes; shared tokens in `src/styles.css` `@theme`.
-- Calm, tool-like UI (deep teal header, warm paper background, gold accent). Avoid generic purple AI aesthetics.
-- No card explosion: use borders/spacing for tables and stage lists.
+- Do not reintroduce a custom auth provider.
+- Keep auth-bypass limited to local/CI; never enable in production builds.
 
-## Git / PR
+## Git
 
-- `pnpm` only; commit `pnpm-lock.yaml`.
-- Before merge: `pnpm lint && pnpm typecheck && pnpm test && pnpm build`.
-- Do not commit secrets, `.env`, or `.wrangler/`.
-- Generated `src/routeTree.gen.ts` **is** committed so CI/typecheck work without a prior Vite generate step.
-
-## Auth seam
-
-- Do not invent an auth provider. Extend `src/lib/auth/seam.ts` and document the decision when chosen.
+- pnpm lockfile committed.
+- Do not commit `.env`, `.wrangler/`, or secrets.

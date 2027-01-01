@@ -3,10 +3,37 @@
   "name": "reveec-web",
   "compatibility_date": "2027-01-01",
   "workers_dev": true,
-  // SPA static assets on Cloudflare Workers (not Pages).
-  // Production API lives at same origin under /api/* via reveec-core routing.
+  // SPA static assets. Production API is a separate Worker (reveec-core) on the
+  // more-specific route reveec.kodditor.co/api/* — Cloudflare prefers the longer match.
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application",
+  },
+  "routes": [
+    {
+      "pattern": "reveec.kodditor.co/*",
+      "zone_name": "kodditor.co",
+    },
+  ],
+  "env": {
+    "production": {
+      "name": "reveec-web",
+      "routes": [
+        {
+          "pattern": "reveec.kodditor.co/*",
+          "zone_name": "kodditor.co",
+        },
+      ],
+    },
+    "staging": {
+      "name": "reveec-web-staging",
+      "workers_dev": true,
+      "routes": [
+        {
+          "pattern": "staging.reveec.kodditor.co/*",
+          "zone_name": "kodditor.co",
+        },
+      ],
+    },
   },
 }

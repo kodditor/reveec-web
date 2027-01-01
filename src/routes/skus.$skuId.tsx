@@ -4,8 +4,13 @@ import { BomTable } from "@/components/BomTable";
 import { StageTimeline } from "@/components/StageTimeline";
 import { StatusBadge } from "@/components/StatusBadge";
 import { fetchSkuDetail } from "@/lib/api/client";
+import { requireActiveOrg } from "@/lib/auth/guards";
+import { useRunEvents } from "@/lib/sse/useRunEvents";
 
 export const Route = createFileRoute("/skus/$skuId")({
+  beforeLoad: ({ context }) => {
+    requireActiveOrg(context.auth);
+  },
   component: SkuDetailPage,
 });
 
@@ -14,6 +19,12 @@ function SkuDetailPage() {
   const { data, isLoading, error } = useQuery({
     queryKey: ["sku", skuId],
     queryFn: () => fetchSkuDetail(skuId),
+  });
+
+  useRunEvents({
+    runId: data?.activeRunId,
+    skuId,
+    enabled: Boolean(data?.activeRunId),
   });
 
   if (isLoading) {

@@ -2,16 +2,24 @@ import { useMutation } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { uploadIntake } from "@/lib/api/client";
+import { requireActiveOrg } from "@/lib/auth/guards";
 
 export const Route = createFileRoute("/upload")({
+  beforeLoad: ({ context }) => {
+    requireActiveOrg(context.auth);
+  },
   component: UploadPage,
 });
 
 function UploadPage() {
   const [jobId, setJobId] = useState<string | null>(null);
+  const [runId, setRunId] = useState<string | null>(null);
   const mutation = useMutation({
     mutationFn: uploadIntake,
-    onSuccess: (result) => setJobId(result.jobId),
+    onSuccess: (result) => {
+      setJobId(result.jobId);
+      setRunId(result.runId);
+    },
   });
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -26,9 +34,9 @@ function UploadPage() {
         <p className="text-sm tracking-[0.16em] text-stone-500 uppercase">Intake</p>
         <h1 className="font-display text-4xl tracking-tight">Upload BOM + supplier PDFs</h1>
         <p className="text-stone-600">
-          Placeholder upload flow. In production this posts multipart files to{" "}
-          <code className="rounded bg-stone-200/70 px-1">/api/uploads</code>, receives a job id, and
-          opens the SKU pipeline view as stages stream in.
+          Placeholder upload flow. In production this posts multipart files under{" "}
+          <code className="rounded bg-stone-200/70 px-1">/api/v1/…</code>, receives a run id, and
+          opens the SKU pipeline view as SSE stage events arrive.
         </p>
       </header>
 
@@ -85,7 +93,14 @@ function UploadPage() {
 
       {jobId ? (
         <div className="rounded-md border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-950">
-          Accepted job <code>{jobId}</code>.{" "}
+          Accepted job <code>{jobId}</code>
+          {runId ? (
+            <>
+              {" "}
+              / run <code>{runId}</code>
+            </>
+          ) : null}
+          .{" "}
           <Link
             to="/skus/$skuId"
             params={{ skuId: "sku_8537_01" }}

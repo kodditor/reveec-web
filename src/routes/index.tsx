@@ -2,8 +2,12 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { StatusBadge } from "@/components/StatusBadge";
 import { fetchWorkspaceHome } from "@/lib/api/client";
+import { requireActiveOrg } from "@/lib/auth/guards";
 
 export const Route = createFileRoute("/")({
+  beforeLoad: ({ context }) => {
+    requireActiveOrg(context.auth);
+  },
   component: WorkspaceHomePage,
 });
 

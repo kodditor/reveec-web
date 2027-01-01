@@ -2,8 +2,12 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { StatusBadge } from "@/components/StatusBadge";
 import { fetchDossier } from "@/lib/api/client";
+import { requireActiveOrg } from "@/lib/auth/guards";
 
 export const Route = createFileRoute("/skus/$skuId/dossier")({
+  beforeLoad: ({ context }) => {
+    requireActiveOrg(context.auth);
+  },
   component: DossierPage,
 });
 
@@ -64,7 +68,7 @@ function DossierPage() {
       </div>
 
       <section className="overflow-hidden rounded-lg border border-stone-300/80 bg-white/75">
-        <h2 className="font-display border-b border-stone-200 px-4 py-3 text-xl">
+        <h2 className="border-b border-stone-200 px-4 py-3 font-display text-xl">
           19 CFR § 182.12 elements
         </h2>
         <ol className="divide-y divide-stone-100">

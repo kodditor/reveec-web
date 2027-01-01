@@ -1,51 +1,39 @@
-# Deployment
+# Deployment (web)
 
-## Choice: Cloudflare Workers static assets (not Pages)
+**Do not deploy from agent scaffolds unless the owner asks.**
 
-This SPA builds to `dist/` and is served by a Worker configured with:
+## Single-domain routing
 
-```jsonc
-{
-  "name": "reveec-web",
-  "compatibility_date": "2027-01-01",
-  "assets": {
-    "directory": "./dist",
-    "not_found_handling": "single-page-application",
-  },
-}
-```
+| Worker        | Route                      | Zone          |
+| ------------- | -------------------------- | ------------- |
+| `reveec-web`  | `reveec.kodditor.co/*`     | `kodditor.co` |
+| `reveec-core` | `reveec.kodditor.co/api/*` | `kodditor.co` |
 
-**Why Workers assets instead of Pages:** production already centers on Workers (`reveec-core` on Hono). Static assets on Workers keep one platform, simpler custom-domain routing next to `/api/*`, and matches current Cloudflare direction for SPAs. Pages remains viable but would split hosting models.
+Cloudflare picks the **more specific** path route for `/api/*`, so the SPA Worker can safely bind `/*` with SPA fallback (`not_found_handling: single-page-application`).
 
-**Do not deploy from this scaffold until the owner is ready.** Scripts exist for local packaging only:
+Configured in `wrangler.jsonc`:
 
-- `pnpm cf:preview` — build + `wrangler dev` serving assets
-- `pnpm cf:deploy` — build + `wrangler deploy` (requires Cloudflare auth; not run in CI yet)
+- Top-level / `env.production`: `reveec.kodditor.co/*`
+- `env.staging`: `staging.reveec.kodditor.co/*` → Worker name `reveec-web-staging`
 
-## Production topology (target)
-
-```
-https://reveec.kodditor.co/          → reveec-web assets (this Worker)
-https://reveec.kodditor.co/api/*     → reveec-core Worker
-```
-
-Options to implement later (pick one in an ADR when wiring prod):
-
-1. **Two Workers + route rules** on the same zone (`/api*` → core, default → web).
-2. **Service binding / dispatcher Worker** that serves assets and forwards `/api` to core.
-3. Core Worker mounts assets (less isolation; probably avoid).
+Same-origin keeps Clerk session cookies available to `/api/*` without CORS gymnastics.
 
 ## Local development
 
 ```bash
 pnpm install
-pnpm dev                 # Vite on :5173, proxies /api → :8787
+pnpm dev                 # Vite; proxies /api → VITE_API_PROXY_TARGET (default :8787)
 # in reveec-core:
-pnpm wrangler dev        # or project-equivalent, port 8787
+wrangler dev             # default port 8787
 ```
 
-Set `VITE_USE_MOCK=false` in `.env` only when core responds with the draft contract.
+Copy `.env.example` → `.env` and set `VITE_CLERK_PUBLISHABLE_KEY` for real auth.
 
-## CI
+## Scripts (packaging only)
 
-GitHub Actions runs `lint`, `typecheck`, `test`, and `build` on PRs and `main`. Deploy job is intentionally omitted.
+- `pnpm cf:preview` — build + `wrangler dev`
+- `pnpm cf:deploy` — build + `wrangler deploy` (requires Cloudflare auth; not run in CI)
+
+## Docs drift CI
+
+`docs-sync` job uses optional secret `REVEEC_DOCS_TOKEN` to fetch `reveec-core`'s `docs/shared`. Absent token → warning skip. See [shared/README.md](./shared/README.md).

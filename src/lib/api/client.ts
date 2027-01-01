@@ -1,3 +1,4 @@
+import config from "@/config";
 import {
   DossierSchema,
   SkuDetailSchema,
@@ -8,11 +9,15 @@ import {
 } from "@/lib/api/schemas";
 import { getMockSkuDetail, mockDossier, mockWorkspace } from "@/lib/mock/data";
 
-const isMockMode = () => import.meta.env.VITE_USE_MOCK !== "false";
+function apiUrl(path: string): string {
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `${config.api.basePath}${normalized}`;
+}
 
 async function getJson<T>(path: string, parse: (data: unknown) => T): Promise<T> {
-  const response = await fetch(path, {
+  const response = await fetch(apiUrl(path), {
     headers: { Accept: "application/json" },
+    credentials: "include",
   });
 
   if (!response.ok) {
@@ -23,51 +28,54 @@ async function getJson<T>(path: string, parse: (data: unknown) => T): Promise<T>
 }
 
 export async function fetchWorkspaceHome(): Promise<WorkspaceHome> {
-  if (isMockMode()) {
+  if (config.features.useMock) {
     await delay(180);
     return mockWorkspace;
   }
 
-  return getJson("/api/workspace", (data) => WorkspaceHomeSchema.parse(data));
+  return getJson("/workspace", (data) => WorkspaceHomeSchema.parse(data));
 }
 
 export async function fetchSkuDetail(skuId: string): Promise<SkuDetail> {
-  if (isMockMode()) {
+  if (config.features.useMock) {
     await delay(220);
     return getMockSkuDetail(skuId);
   }
 
-  return getJson(`/api/skus/${encodeURIComponent(skuId)}`, (data) => SkuDetailSchema.parse(data));
+  return getJson(`/skus/${encodeURIComponent(skuId)}`, (data) => SkuDetailSchema.parse(data));
 }
 
 export async function fetchDossier(skuId: string): Promise<Dossier> {
-  if (isMockMode()) {
+  if (config.features.useMock) {
     await delay(160);
     return { ...mockDossier, skuId };
   }
 
-  return getJson(`/api/skus/${encodeURIComponent(skuId)}/dossier`, (data) =>
-    DossierSchema.parse(data),
-  );
+  return getJson(`/skus/${encodeURIComponent(skuId)}/dossier`, (data) => DossierSchema.parse(data));
 }
 
-/** Placeholder upload seam — wire to multipart /api/uploads when core is ready. */
-export async function uploadIntake(_form: FormData): Promise<{ jobId: string }> {
-  if (isMockMode()) {
+/** Placeholder upload seam — wire to multipart uploads when core is ready. */
+export async function uploadIntake(_form: FormData): Promise<{ jobId: string; runId: string }> {
+  if (config.features.useMock) {
     await delay(400);
-    return { jobId: "mock_job_001" };
+    return { jobId: "mock_job_001", runId: "run_mock_001" };
   }
 
-  const response = await fetch("/api/uploads", {
+  const response = await fetch(apiUrl("/uploads"), {
     method: "POST",
     body: _form,
+    credentials: "include",
   });
 
   if (!response.ok) {
     throw new Error(`Upload failed: ${response.status}`);
   }
 
-  return (await response.json()) as { jobId: string };
+  return (await response.json()) as { jobId: string; runId: string };
+}
+
+export function runEventsUrl(runId: string): string {
+  return apiUrl(`/runs/${encodeURIComponent(runId)}/events`);
 }
 
 function delay(ms: number) {

@@ -1,15 +1,14 @@
 ---
-description: Reveec web agents must treat docs/ as source of truth
+description: Reveec web agents must treat docs/ as source of truth; never edit docs/shared
 alwaysApply: true
 ---
 
 # Docs-first rule
 
-Before implementing or changing features in this repository:
-
-1. Read `docs/README.md` and the docs relevant to the task.
-2. Follow `AGENTS.md` at the repo root.
-3. Keep `docs/` updated when product, UX, API expectations, architecture, or decisions change.
-4. Do not invent API shapes — use `docs/api-contract.md` and `src/lib/api/schemas.ts`, and mark drift in `docs/open-questions.md`.
-5. Do not deploy; do not add real auth providers without an ADR.
-6. Preserve mock labeling until `VITE_USE_MOCK=false` is intentionally enabled against `reveec-core`.
+1. Read `docs/README.md` and task-relevant docs before coding.
+2. Follow root `AGENTS.md`.
+3. **Never edit `docs/shared/` here.** Canonical shared docs are in `kodditor/reveec-core/docs/shared`. Change them there and run `pnpm docs:sync`.
+4. Update web-only docs and ADRs when UX, routing, Clerk, SSE, or deployment choices change.
+5. Use `src/config.ts` for env; do not scatter `import.meta.env` reads.
+6. Do not deploy; do not add a non-Clerk auth provider.
+7. Stage progress uses SSE only — do not add polling clients.

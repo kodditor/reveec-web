@@ -1,19 +1,13 @@
 # AGENTS.md — Reveec Web
 
-You are working in **`kodditor/reveec-web`**, the React frontend for Reveec (USMCA / CUSMA origin qualification for customs brokers).
+You are working in **`kodditor/reveec-web`**, the React frontend for Reveec.
 
-## Mandatory first step
+## Mandatory first steps
 
-1. Read **`docs/README.md`** and the linked docs relevant to your task (`product.md`, `ux/`, `architecture.md`, `api-contract.md`, `conventions.md`).
-2. Prefer those docs over inventing product behavior, API shapes, or legal copy.
-3. When you change behavior, screens, or contracts, **update `docs/` in the same change**.
-
-## Repo map
-
-- App: `src/` (routes, components, Zod API schemas, mock data)
-- Docs (source of truth): `docs/`
-- Cursor rules: `.cursor/rules/`
-- Sibling backend: `kodditor/reveec-core` (Hono on Cloudflare Workers) — reconcile API with its `docs/api.md` when available
+1. Read **`docs/README.md`** and the docs relevant to your task.
+2. **Never edit `docs/shared/` in this repo.** Canonical shared docs live in **`kodditor/reveec-core/docs/shared`**. Change them there, then run `pnpm docs:sync`.
+3. Prefer docs over inventing product behavior, API shapes, or legal copy.
+4. When you change web-only behavior, update web docs/ADRs in the same change.
 
 ## Commands
 
@@ -21,15 +15,18 @@ You are working in **`kodditor/reveec-web`**, the React frontend for Reveec (USM
 pnpm install
 pnpm dev
 pnpm lint
+pnpm format
 pnpm typecheck
 pnpm test
 pnpm build
+pnpm docs:sync
+pnpm docs:sync:check
 ```
 
 ## Non-negotiables
 
-- Do **not** deploy to Cloudflare unless explicitly asked.
-- Do **not** invent auth/billing; use/extend documented seams.
-- Keep mock data clearly labeled; default mock mode until core is wired.
-- Do not reimplement tariff-shift / RVC math in the browser — render engine `StageResult`s.
-- Legal citations in UI should come from engine audit notes/flags, not hallucinated text.
+- Do **not** deploy unless explicitly asked.
+- Use `src/config.ts` for all env/feature flags.
+- Auth is Clerk Organizations; do not invent another provider.
+- Stage progress is SSE (`useRunEvents`) — no polling.
+- Do not reimplement tariff-shift / RVC math in the browser.

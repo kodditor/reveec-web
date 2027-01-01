@@ -12,7 +12,7 @@ Backend stages are pure on hashed inputs. When an input changes, a queue event i
    - **Conditional** — may SKIP after upstream result (e.g. RVC skipped if pure shift now passes)
 4. On completion, refresh BOM treatment columns, RVC figures, verdict, dossier link/version.
 
-Live transport (SSE via Redis pub/sub or polling) is a core API concern; frontend should subscribe via a thin hook once `reveec-core` exposes it. Until then, mock `isRerunning` / `rerunReason` on `SkuDetail`.
+Live transport is **SSE only** (`useRunEvents` → `GET /api/v1/runs/:runId/events`). No polling. Mock mode uses `MockRunEventSource` to animate the timeline.
 
 ## Trigger scenarios (from architecture)
 
