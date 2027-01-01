@@ -1,25 +1,39 @@
 import { z } from "zod";
 import { StageResultSchema, VerdictStateSchema } from "@/lib/api/schemas";
 
+/**
+ * Canonical SSE payloads from docs/shared/sse.md (reveec-core).
+ * Named event `stage` → data is a StageResult.
+ * Named event `run` / `heartbeat` → envelope with `data` object.
+ */
+
+export const RunStatusSchema = z.enum(["QUEUED", "RUNNING", "COMPLETED", "FAILED"]);
+
 export const StageEventSchema = z.object({
   type: z.literal("stage"),
-  runId: z.string(),
-  skuId: z.string(),
   stageResult: StageResultSchema,
 });
 
 export const RunEventSchema = z.object({
   type: z.literal("run"),
+  id: z.string().optional(),
   runId: z.string(),
-  skuId: z.string(),
-  status: z.enum(["QUEUED", "RUNNING", "COMPLETED", "FAILED"]),
-  verdict: VerdictStateSchema.optional(),
-  reason: z.string().nullable().optional(),
+  at: z.string().optional(),
+  data: z.object({
+    status: RunStatusSchema,
+    verdict: VerdictStateSchema.optional(),
+    message: z.string().optional(),
+  }),
 });
 
 export const HeartbeatEventSchema = z.object({
   type: z.literal("heartbeat"),
-  ts: z.string(),
+  id: z.string().optional(),
+  runId: z.string().optional(),
+  at: z.string().optional(),
+  data: z.object({
+    ts: z.string(),
+  }),
 });
 
 export const RunSseEventSchema = z.discriminatedUnion("type", [
@@ -36,11 +50,54 @@ export type RunSseEvent = z.infer<typeof RunSseEventSchema>;
 export function parseRunSseData(eventName: string, data: string): RunSseEvent | null {
   try {
     const json: unknown = JSON.parse(data);
-    if (eventName === "stage" || eventName === "run" || eventName === "heartbeat") {
-      return RunSseEventSchema.parse(
-        typeof json === "object" && json !== null ? { ...(json as object), type: eventName } : json,
-      );
+
+    if (eventName === "stage") {
+      const stageResult = StageResultSchema.parse(json);
+      return { type: "stage", stageResult };
     }
+
+    if (eventName === "run") {
+      const envelope = z
+        .object({
+          id: z.string().optional(),
+          type: z.literal("run").optional(),
+          runId: z.string(),
+          at: z.string().optional(),
+          data: z.object({
+            status: RunStatusSchema,
+            verdict: VerdictStateSchema.optional(),
+            message: z.string().optional(),
+          }),
+        })
+        .parse(json);
+      return {
+        type: "run",
+        id: envelope.id,
+        runId: envelope.runId,
+        at: envelope.at,
+        data: envelope.data,
+      };
+    }
+
+    if (eventName === "heartbeat") {
+      const envelope = z
+        .object({
+          id: z.string().optional(),
+          type: z.literal("heartbeat").optional(),
+          runId: z.string().optional(),
+          at: z.string().optional(),
+          data: z.object({ ts: z.string() }),
+        })
+        .parse(json);
+      return {
+        type: "heartbeat",
+        id: envelope.id,
+        runId: envelope.runId,
+        at: envelope.at,
+        data: envelope.data,
+      };
+    }
+
     return RunSseEventSchema.parse(json);
   } catch {
     return null;

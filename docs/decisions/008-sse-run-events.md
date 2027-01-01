@@ -11,7 +11,9 @@ Reactive pipeline needs live stage updates. Polling was previously listed as an 
 ## Decision
 
 - Transport: **SSE** `EventSource` on `GET /api/v1/runs/:runId/events` with credentials.
-- Event names: `stage` (StageResult payload), `run` (run status), `heartbeat`.
+- Event names / payloads follow **`docs/shared/sse.md`** (canonical in core):
+  - `stage` → `data` is a full `StageResult`
+  - `run` / `heartbeat` → envelopes with `data` object
 - Reconnect with **Last-Event-ID** (header + `lastEventId` query fallback).
 - Hook: `useRunEvents` updates TanStack Query cache for `["sku", skuId]`.
 - Mock: `MockRunEventSource` replays stages so the timeline animates in mock mode.
@@ -19,4 +21,4 @@ Reactive pipeline needs live stage updates. Polling was previously listed as an 
 
 ## Consequences
 
-Reconcile with `reveec-core` when its `docs/shared` lands (core’s earlier draft mentioned `/skus/:id/events`; this ADR and web contract prefer **runs**-scoped events per product decision).
+Client code must stay aligned with `docs/shared/sse.md`. Drift is caught by the shared-docs CI check once core publishes that folder on `main`.

@@ -13,9 +13,8 @@ type Options = {
 };
 
 /**
- * Subscribe to qualification run progress over SSE.
- * Events: `stage` (StageResult), `run` (run status), `heartbeat`.
- * Reconnects with Last-Event-ID. Updates the TanStack Query SKU cache in place.
+ * Subscribe to qualification run progress over SSE (docs/shared/sse.md).
+ * Events: `stage` (StageResult), `run`, `heartbeat`. Last-Event-ID reconnect.
  */
 export function useRunEvents({ runId, skuId, enabled = true }: Options) {
   const queryClient = useQueryClient();
@@ -39,11 +38,12 @@ export function useRunEvents({ runId, skuId, enabled = true }: Options) {
         if (!current) return current;
 
         if (parsed.type === "run") {
+          const { status, verdict, message } = parsed.data;
           return {
             ...current,
-            verdict: parsed.verdict ?? current.verdict,
-            isRerunning: parsed.status === "QUEUED" || parsed.status === "RUNNING",
-            rerunReason: parsed.reason ?? current.rerunReason,
+            verdict: verdict ?? current.verdict,
+            isRerunning: status === "QUEUED" || status === "RUNNING",
+            rerunReason: message ?? current.rerunReason,
             activeRunId: parsed.runId,
           };
         }
@@ -53,7 +53,7 @@ export function useRunEvents({ runId, skuId, enabled = true }: Options) {
           ...current,
           stages,
           isRerunning: true,
-          activeRunId: parsed.runId,
+          activeRunId: runId,
         };
       });
     };
@@ -101,11 +101,9 @@ function buildUrl(runId: string, skuId: string, lastEventId: string | null) {
   const base = runEventsUrl(runId);
   const params = new URLSearchParams({ skuId });
   if (lastEventId) {
-    // Some gateways prefer query fallback; EventSource also sends Last-Event-ID header on reconnect.
     params.set("lastEventId", lastEventId);
   }
-  const qs = params.toString();
-  return `${base}?${qs}`;
+  return `${base}?${params.toString()}`;
 }
 
 function upsertStage(stages: StageResult[], next: StageResult): StageResult[] {

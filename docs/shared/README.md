@@ -1,18 +1,22 @@
-# Shared docs (mirrored from reveec-core)
+<!--
+  CANONICAL: kodditor/reveec-core (docs/shared/)
+  MIRRORED TO: kodditor/reveec-web (docs/shared/)
+  Do not edit the web copy as source of truth — change core, then mirror.
+-->
 
-**Canonical source:** `kodditor/reveec-core` → `docs/shared/`.
+# Shared docs (core ↔ web)
 
-## Rules
+This folder is the **canonical shared contract** between `reveec-core` and `reveec-web`.  
+**Source of truth: `kodditor/reveec-core`.** Mirror every change into `kodditor/reveec-web` in the same change set. Path must stay `docs/shared/` for the web sync/CI drift check.
 
-- **Do not edit files in this folder in `reveec-web`.** Change them in `reveec-core`, then run `pnpm docs:sync`.
-- Until core publishes `docs/shared/`, this tree is a **provisional copy** seeded from the web scaffold and **will be overwritten** by the sync.
-- Web-only docs stay outside this folder (`docs/ux/`, `docs/architecture.md`, `docs/decisions/`, etc.).
-
-## Sync
-
-```bash
-pnpm docs:sync          # pull canonical → docs/shared
-pnpm docs:sync:check    # CI drift check (fails when remote exists and differs)
-```
-
-Sources tried in order: sibling `../reveec-core/docs/shared`, then GitHub API with `REVEEC_DOCS_TOKEN` / `GITHUB_TOKEN`.
+| File                                   | Purpose                                   |
+| -------------------------------------- | ----------------------------------------- |
+| [product.md](./product.md)             | What Reveec is, customers, pricing        |
+| [domain-primer.md](./domain-primer.md) | USMCA primer for engineers/UI             |
+| [glossary.md](./glossary.md)           | Shared terms                              |
+| [api.md](./api.md)                     | HTTP API contract                         |
+| [auth.md](./auth.md)                   | Clerk Organizations + magic link          |
+| [sse.md](./sse.md)                     | SSE event contract for qualification runs |
+| [routing.md](./routing.md)             | DNS, Worker routes, precedence            |
+| [conventions.md](./conventions.md)     | Cross-repo conventions                    |
+| [decisions.md](./decisions.md)         | Shared decision index                     |

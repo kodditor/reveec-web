@@ -35,13 +35,15 @@ Router context carries `auth` from `useRouterAuth()`. API calls use `credentials
 
 ## SSE stage progress
 
+Canonical contract: [`docs/shared/sse.md`](./shared/sse.md).
+
 `GET {api.basePath}/runs/:runId/events`
 
-| Event       | Payload                                       |
-| ----------- | --------------------------------------------- |
-| `stage`     | `{ runId, skuId, stageResult }`               |
-| `run`       | `{ runId, skuId, status, verdict?, reason? }` |
-| `heartbeat` | `{ ts }`                                      |
+| Event | Payload |
+| --- | --- |
+| `stage` | Full `StageResult` JSON |
+| `run` | `{ id?, type, runId, at?, data: { status, verdict?, message? } }` |
+| `heartbeat` | `{ id?, type, runId?, at?, data: { ts } }` |
 
 `useRunEvents` reconnects with Last-Event-ID and patches `["sku", skuId]` query data. Mock mode uses `MockRunEventSource`.
 
