@@ -10,7 +10,7 @@ Env access was scattered (`import.meta.env.VITE_USE_MOCK`, etc.).
 
 ## Decision
 
-Default-export a Zod-validated structured config from `src/config.ts` grouped as `app`, `api`, `clerk`, `features`. Fail fast with path-scoped error messages. All runtime feature flags and API base paths read from this module.
+Default-export a Zod-validated structured config from `src/config.ts` grouped as `app`, `api`, `clerk`, `features`, plus non-env `format` (e.g. `format.date` for dayjs display tokens). Fail fast with path-scoped error messages. All runtime feature flags and API base paths read from this module.
 
 ## Consequences
 

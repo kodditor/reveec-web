@@ -16,6 +16,7 @@ Internal gallery: `/design` (unlinked).
 
 - Plain English. Short sentences. No “revolutionize”, no “AI-powered” headlines.
 - A flag is a next step: _“Supplier cert for part 3 doesn't cover 2026 shipments. Upload an updated one and we'll re-run just this step.”_
+- Dates in the UI use dayjs via `formatDate` (`src/lib/date.ts`) and `config.format.date` — default `D MMM, YYYY` (e.g. `1 Feb, 2026`). Prefer that over locale-string one-offs.
 - Do not invent legal outcomes, customer counts, or guarantees.
 - Reveec supports the licensed broker. It does not sign certifications or give legal advice.
 

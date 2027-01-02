@@ -13,3 +13,4 @@
 - Do not deploy unless explicitly asked.
 - Prefer soft-flags for missing supplier certs; hard-block only fatal intake errors.
 - Tooling: core uses **oxlint + oxfmt**; web may differ but shared markdown should stay ASCII-safe and link-stable.
+- **Dates:** human-readable dates use `D MMM, YYYY` via dayjs (e.g. `1 Feb, 2026`); APIs and storage use ISO 8601. Core helper: `formatDate` / `config.format.date`; the web app should use the same display pattern.

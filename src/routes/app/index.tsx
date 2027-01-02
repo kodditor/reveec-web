@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { StatusBadge } from "@/components/StatusBadge";
 import { fetchWorkspaceHome } from "@/lib/api/client";
+import { formatDate } from "@/lib/date";
 
 export const Route = createFileRoute("/app/")({
   component: WorkspaceHomePage,
@@ -67,7 +68,7 @@ function WorkspaceHomePage() {
                   <StatusBadge kind="verdict" value={sku.verdict} />
                 </td>
                 <td className="px-4 py-3">{sku.flagCount}</td>
-                <td className="px-4 py-3 text-muted">{new Date(sku.updatedAt).toLocaleString()}</td>
+                <td className="px-4 py-3 text-muted">{formatDate(sku.updatedAt)}</td>
               </tr>
             ))}
           </tbody>

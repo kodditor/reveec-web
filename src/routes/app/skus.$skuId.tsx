@@ -5,6 +5,7 @@ import { StageTimeline } from "@/components/StageTimeline";
 import { StatusBadge } from "@/components/StatusBadge";
 import { CitationChip } from "@/components/ui/CitationChip";
 import { fetchSkuDetail } from "@/lib/api/client";
+import { formatDate } from "@/lib/date";
 import { useRunEvents } from "@/lib/sse/useRunEvents";
 
 export const Route = createFileRoute("/app/skus/$skuId")({
@@ -116,9 +117,7 @@ function SkuDetailPage() {
                   {doc.sha256 ? ` · ${doc.sha256}` : ""}
                 </div>
               </div>
-              <time className="text-xs text-stone-500">
-                {new Date(doc.uploadedAt).toLocaleString()}
-              </time>
+              <time className="text-xs text-stone-500">{formatDate(doc.uploadedAt)}</time>
             </li>
           ))}
         </ul>

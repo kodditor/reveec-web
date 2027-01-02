@@ -39,6 +39,11 @@ export type AppConfig = {
     useMock: boolean;
     authBypass: boolean;
   };
+  /** Display formats (dayjs tokens). Not env-driven. */
+  format: {
+    /** e.g. `1 Feb, 2026` */
+    date: string;
+  };
 };
 
 function formatZodError(error: z.ZodError): string {
@@ -105,6 +110,9 @@ function loadConfig(env: ConfigEnv = import.meta.env): AppConfig {
     features: {
       useMock,
       authBypass,
+    },
+    format: {
+      date: "D MMM, YYYY",
     },
   };
 }
