@@ -1,51 +1,14 @@
-import { CreateOrganization, OrganizationList } from "@clerk/react";
-import { Link, createFileRoute, redirect } from "@tanstack/react-router";
-import config from "@/config";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { requireSignedIn } from "@/lib/auth/guards";
 
+/** Organization completion moved into `/get-started` onboarding. */
 export const Route = createFileRoute("/org")({
   beforeLoad: ({ context }) => {
     requireSignedIn(context.auth);
     if (context.auth.orgId && !context.auth.authBypass) {
       throw redirect({ to: "/app" });
     }
+    throw redirect({ to: "/get-started" });
   },
-  component: OrgPage,
+  component: () => null,
 });
-
-function OrgPage() {
-  if (config.features.authBypass) {
-    return (
-      <div className="mx-auto max-w-xl space-y-4">
-        <h1 className="font-display text-3xl">Organization (bypass)</h1>
-        <p className="text-stone-600">
-          Using mock org <code>pacific-customs</code>.{" "}
-          <Link to="/app" className="underline">
-            Continue to workspace
-          </Link>
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-8 lg:flex-row lg:items-start">
-      <div className="flex-1 space-y-3">
-        <h1 className="font-display text-3xl">Choose broker firm</h1>
-        <p className="text-stone-600">
-          Each Clerk Organization is a broker workspace. An active organization is required before
-          opening client SKUs.
-        </p>
-        <OrganizationList
-          hidePersonal
-          afterCreateOrganizationUrl="/app"
-          afterSelectOrganizationUrl="/app"
-        />
-      </div>
-      <div className="flex-1 space-y-3">
-        <h2 className="font-display text-xl">Create organization</h2>
-        <CreateOrganization afterCreateOrganizationUrl="/app" skipInvitationScreen />
-      </div>
-    </div>
-  );
-}

@@ -13,11 +13,13 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteRouteImport } from './routes/app/route'
 import { Route as DesignRouteImport } from './routes/design'
 import { Route as FreeDossierRouteImport } from './routes/free-dossier'
+import { Route as GetStartedRouteImport } from './routes/get-started'
 import { Route as OrgRouteImport } from './routes/org'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SignUpRouteImport } from './routes/sign-up'
 import { Route as AppIndexRouteImport } from './routes/app/index'
 import { Route as AppUploadRouteImport } from './routes/app/upload'
+import { Route as GetStartedVerifyRouteImport } from './routes/get-started.verify'
 import { Route as AppSkusSkuIdRouteImport } from './routes/app/skus.$skuId'
 import { Route as AppSkusSkuIdDossierRouteImport } from './routes/app/skus.$skuId.dossier'
 
@@ -39,6 +41,11 @@ const DesignRoute = DesignRouteImport.update({
 const FreeDossierRoute = FreeDossierRouteImport.update({
   id: '/free-dossier',
   path: '/free-dossier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GetStartedRoute = GetStartedRouteImport.update({
+  id: '/get-started',
+  path: '/get-started',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrgRoute = OrgRouteImport.update({
@@ -66,6 +73,11 @@ const AppUploadRoute = AppUploadRouteImport.update({
   path: '/upload',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const GetStartedVerifyRoute = GetStartedVerifyRouteImport.update({
+  id: '/verify',
+  path: '/verify',
+  getParentRoute: () => GetStartedRoute,
+} as any)
 const AppSkusSkuIdRoute = AppSkusSkuIdRouteImport.update({
   id: '/skus/$skuId',
   path: '/skus/$skuId',
@@ -82,10 +94,12 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRouteRouteWithChildren
   '/design': typeof DesignRoute
   '/free-dossier': typeof FreeDossierRoute
+  '/get-started': typeof GetStartedRouteWithChildren
   '/org': typeof OrgRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/app/upload': typeof AppUploadRoute
+  '/get-started/verify': typeof GetStartedVerifyRoute
   '/app/': typeof AppIndexRoute
   '/app/skus/$skuId': typeof AppSkusSkuIdRouteWithChildren
   '/app/skus/$skuId/dossier': typeof AppSkusSkuIdDossierRoute
@@ -94,10 +108,12 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/design': typeof DesignRoute
   '/free-dossier': typeof FreeDossierRoute
+  '/get-started': typeof GetStartedRouteWithChildren
   '/org': typeof OrgRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/app/upload': typeof AppUploadRoute
+  '/get-started/verify': typeof GetStartedVerifyRoute
   '/app': typeof AppIndexRoute
   '/app/skus/$skuId': typeof AppSkusSkuIdRouteWithChildren
   '/app/skus/$skuId/dossier': typeof AppSkusSkuIdDossierRoute
@@ -108,10 +124,12 @@ export interface FileRoutesById {
   '/app': typeof AppRouteRouteWithChildren
   '/design': typeof DesignRoute
   '/free-dossier': typeof FreeDossierRoute
+  '/get-started': typeof GetStartedRouteWithChildren
   '/org': typeof OrgRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
   '/app/upload': typeof AppUploadRoute
+  '/get-started/verify': typeof GetStartedVerifyRoute
   '/app/': typeof AppIndexRoute
   '/app/skus/$skuId': typeof AppSkusSkuIdRouteWithChildren
   '/app/skus/$skuId/dossier': typeof AppSkusSkuIdDossierRoute
@@ -123,10 +141,12 @@ export interface FileRouteTypes {
     | '/app'
     | '/design'
     | '/free-dossier'
+    | '/get-started'
     | '/org'
     | '/sign-in'
     | '/sign-up'
     | '/app/upload'
+    | '/get-started/verify'
     | '/app/'
     | '/app/skus/$skuId'
     | '/app/skus/$skuId/dossier'
@@ -135,10 +155,12 @@ export interface FileRouteTypes {
     | '/'
     | '/design'
     | '/free-dossier'
+    | '/get-started'
     | '/org'
     | '/sign-in'
     | '/sign-up'
     | '/app/upload'
+    | '/get-started/verify'
     | '/app'
     | '/app/skus/$skuId'
     | '/app/skus/$skuId/dossier'
@@ -148,10 +170,12 @@ export interface FileRouteTypes {
     | '/app'
     | '/design'
     | '/free-dossier'
+    | '/get-started'
     | '/org'
     | '/sign-in'
     | '/sign-up'
     | '/app/upload'
+    | '/get-started/verify'
     | '/app/'
     | '/app/skus/$skuId'
     | '/app/skus/$skuId/dossier'
@@ -162,6 +186,7 @@ export interface RootRouteChildren {
   AppRouteRoute: typeof AppRouteRouteWithChildren
   DesignRoute: typeof DesignRoute
   FreeDossierRoute: typeof FreeDossierRoute
+  GetStartedRoute: typeof GetStartedRouteWithChildren
   OrgRoute: typeof OrgRoute
   SignInRoute: typeof SignInRoute
   SignUpRoute: typeof SignUpRoute
@@ -195,6 +220,13 @@ declare module '@tanstack/react-router' {
       path: '/free-dossier'
       fullPath: '/free-dossier'
       preLoaderRoute: typeof FreeDossierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/get-started': {
+      id: '/get-started'
+      path: '/get-started'
+      fullPath: '/get-started'
+      preLoaderRoute: typeof GetStartedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/org': {
@@ -231,6 +263,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/app/upload'
       preLoaderRoute: typeof AppUploadRouteImport
       parentRoute: typeof AppRouteRoute
+    }
+    '/get-started/verify': {
+      id: '/get-started/verify'
+      path: '/verify'
+      fullPath: '/get-started/verify'
+      preLoaderRoute: typeof GetStartedVerifyRouteImport
+      parentRoute: typeof GetStartedRoute
     }
     '/app/skus/$skuId': {
       id: '/app/skus/$skuId'
@@ -277,11 +316,24 @@ const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
   AppRouteRouteChildren,
 )
 
+interface GetStartedRouteChildren {
+  GetStartedVerifyRoute: typeof GetStartedVerifyRoute
+}
+
+const GetStartedRouteChildren: GetStartedRouteChildren = {
+  GetStartedVerifyRoute: GetStartedVerifyRoute,
+}
+
+const GetStartedRouteWithChildren = GetStartedRoute._addFileChildren(
+  GetStartedRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRouteRoute: AppRouteRouteWithChildren,
   DesignRoute: DesignRoute,
   FreeDossierRoute: FreeDossierRoute,
+  GetStartedRoute: GetStartedRouteWithChildren,
   OrgRoute: OrgRoute,
   SignInRoute: SignInRoute,
   SignUpRoute: SignUpRoute,

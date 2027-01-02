@@ -11,7 +11,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   const auth = useRouterAuth();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isAuthPage =
-    pathname.startsWith("/sign-in") || pathname.startsWith("/sign-up") || pathname === "/org";
+    pathname.startsWith("/sign-in") ||
+    pathname.startsWith("/sign-up") ||
+    pathname.startsWith("/get-started") ||
+    pathname === "/org";
 
   return (
     <div className="min-h-screen bg-paper text-ink">

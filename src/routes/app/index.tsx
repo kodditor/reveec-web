@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { StatusBadge } from "@/components/StatusBadge";
-import { fetchWorkspaceHome } from "@/lib/api/client";
+import { fetchMe, fetchWorkspaceHome } from "@/lib/api/client";
 import { formatDate } from "@/lib/date";
 
 export const Route = createFileRoute("/app/")({
@@ -9,12 +9,16 @@ export const Route = createFileRoute("/app/")({
 });
 
 function WorkspaceHomePage() {
+  const meQuery = useQuery({
+    queryKey: ["me"],
+    queryFn: fetchMe,
+  });
   const { data, isLoading, error } = useQuery({
     queryKey: ["workspace"],
     queryFn: fetchWorkspaceHome,
   });
 
-  if (isLoading) {
+  if (isLoading || meQuery.isLoading) {
     return <p className="text-stone-600">Loading workspace…</p>;
   }
 
@@ -26,12 +30,16 @@ function WorkspaceHomePage() {
     );
   }
 
+  const firmName = meQuery.data?.workspace.firmName ?? data.firmName;
+  const firstName = meQuery.data?.user.firstName;
+
   return (
     <div className="space-y-6">
       <header className="space-y-2">
         <p className="text-caption tracking-[0.16em] text-muted uppercase">Broker workspace</p>
-        <h1 className="font-display text-h1 tracking-tight text-ink">{data.firmName}</h1>
+        <h1 className="font-display text-h1 tracking-tight text-ink">{firmName}</h1>
         <p className="max-w-2xl text-muted">
+          {firstName ? `Welcome back, ${firstName}. ` : null}
           Client SKUs with live qualification status. Open a SKU to inspect BOM lines, supplier
           documents, and the stage-by-stage pipeline result.
         </p>

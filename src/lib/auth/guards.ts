@@ -19,7 +19,7 @@ export function requireActiveOrg(auth: AuthContextValue) {
     return;
   }
   if (!auth.orgId) {
-    throw redirect({ to: "/org" });
+    throw redirect({ to: "/get-started" });
   }
 }
 
@@ -31,6 +31,6 @@ export function redirectIfAuthenticated(auth: AuthContextValue) {
     throw redirect({ to: "/app" });
   }
   if (auth.isSignedIn && !auth.orgId) {
-    throw redirect({ to: "/org" });
+    throw redirect({ to: "/get-started" });
   }
 }

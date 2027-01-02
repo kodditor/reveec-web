@@ -1,13 +1,15 @@
 import config from "@/config";
 import {
   DossierSchema,
+  MeSchema,
   SkuDetailSchema,
   WorkspaceHomeSchema,
   type Dossier,
+  type MeResponse,
   type SkuDetail,
   type WorkspaceHome,
 } from "@/lib/api/schemas";
-import { getMockSkuDetail, mockDossier, mockWorkspace } from "@/lib/mock/data";
+import { getMockSkuDetail, mockDossier, mockMe, mockWorkspace } from "@/lib/mock/data";
 
 function apiUrl(path: string): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;
@@ -25,6 +27,16 @@ async function getJson<T>(path: string, parse: (data: unknown) => T): Promise<T>
   }
 
   return parse(await response.json());
+}
+
+/** Active user + org + workspace (lazy-provisioned). Call after onboarding org activation. */
+export async function fetchMe(): Promise<MeResponse> {
+  if (config.features.useMock) {
+    await delay(120);
+    return mockMe;
+  }
+
+  return getJson("/me", (data) => MeSchema.parse(data));
 }
 
 export async function fetchWorkspaceHome(): Promise<WorkspaceHome> {

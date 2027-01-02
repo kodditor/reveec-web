@@ -26,17 +26,25 @@ export function Field({
   label,
   children,
   hint,
+  error,
 }: {
   id: string;
   label: string;
   children: ReactNode;
   hint?: string;
+  error?: string;
 }) {
   return (
     <div>
       <Label htmlFor={id}>{label}</Label>
       {children}
-      {hint ? <p className="mt-1 text-caption text-muted">{hint}</p> : null}
+      {error ? (
+        <p id={`${id}-error`} className="mt-1 text-caption text-status-blocked-text" role="alert">
+          {error}
+        </p>
+      ) : hint ? (
+        <p className="mt-1 text-caption text-muted">{hint}</p>
+      ) : null}
     </div>
   );
 }

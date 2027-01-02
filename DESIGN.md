@@ -121,6 +121,40 @@ Use Newsreader for marketing headlines and dossier titles. Use Geist for UI. Use
 - Citation chips are buttons with `aria-expanded`.
 - Forms keep labels; required fields use the native `required` attribute.
 
+## Isometric illustrations
+
+Hand-authored SVG under `src/components/illustrations/iso/`. No stock images, no illustration libraries, no rasters.
+
+### Projection
+
+- True **30°** isometric: `screenX = (x - y) * cos(30°)`, `screenY = (x + y) * sin(30°) - z`.
+- Helpers: `iso()`, `pts()`, `IsoBox` in that folder.
+- Consistent light from **top-left**: every solid uses three face tones — **top** (light), **left** (mid), **right** (dark).
+
+### Palette mapping
+
+Use Reveec tokens only (`paper`, `ink`, `primary`, status hues, `subtle` / `hairline`). Hairline strokes: ink at ~18% opacity.
+
+| Scene          | Component        | Typical step     |
+| -------------- | ---------------- | ---------------- |
+| Stage layers   | `StageStack`     | Your details     |
+| Crate @ border | `BorderCrossing` | Landing vignette |
+| BOM + citation | `DocumentsBom`   | Check your inbox |
+| Dossier + seal | `DossierSeal`    | Workspace ready  |
+
+Motion: gentle float / staged opacity 150–600ms ease-out via `.iso-float` / `.iso-stage-layer`. Honor `prefers-reduced-motion`.
+
+### Adding a new iso scene
+
+1. Compose with `IsoBox` + `palette` face tones (avoid one-off hex unless mapping a token).
+2. Wrap in `IsoScene` with a stable `viewBox`.
+3. Export from `src/components/illustrations/iso/index.ts`.
+4. Add to `/design` and wire into onboarding or marketing only if it earns the space.
+
+## Onboarding
+
+Route `/get-started` — split layout (form + iso panel). Compact steps: Your details → Verify email → Workspace ready. Microcopy stays warm and concrete (_“We'll send a sign-in link. No passwords to remember.”_).
+
 ## Adding a component
 
 1. Read this file.
