@@ -1,4 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  BorderCrossing,
+  DocumentsBom,
+  DossierSeal,
+  StageStack,
+} from "@/components/illustrations/iso";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -38,6 +44,32 @@ function DesignPage() {
           Tokens, type, and components. See <code>DESIGN.md</code> for usage.
         </p>
       </Container>
+
+      <Section className="border-t border-hairline py-10">
+        <Container>
+          <h2 className="font-display text-h2">Isometric illustrations</h2>
+          <p className="mt-2 max-w-2xl text-muted">
+            Hand-authored 30° iso scenes for onboarding. See <code>DESIGN.md</code>.
+          </p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            {(
+              [
+                ["Stage stack", StageStack],
+                ["Border crossing", BorderCrossing],
+                ["Documents / BOM", DocumentsBom],
+                ["Dossier seal", DossierSeal],
+              ] as const
+            ).map(([label, Scene]) => (
+              <li key={label} className="rounded-md border border-hairline bg-surface p-4">
+                <div className="h-40 rounded-md bg-gradient-to-br from-subtle to-primary-tint/40 p-2">
+                  <Scene />
+                </div>
+                <p className="mt-2 text-small text-muted">{label}</p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </Section>
 
       <Section className="border-t border-hairline py-10">
         <Container>

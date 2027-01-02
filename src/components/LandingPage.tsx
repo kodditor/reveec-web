@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { landingCopy } from "@/content/landing";
+import { LandingIsoVignette } from "@/components/onboarding/OnboardingShell";
 import { CitationChip } from "@/components/ui/CitationChip";
 import { FlagCard } from "@/components/ui/FlagCard";
 import { Container, Section } from "@/components/ui/Layout";
@@ -64,25 +65,30 @@ export function LandingPage() {
 
       <main>
         <Section aria-labelledby="hero-heading" className="pt-12 sm:pt-20">
-          <Container className="max-w-3xl">
-            <h1 id="hero-heading" className="font-display text-display text-ink">
-              {c.hero.headline}
-            </h1>
-            <p className="mt-5 text-body text-muted">{c.hero.subhead}</p>
-            <p className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                className={buttonClass({ variant: "primary", size: "lg" })}
-                to={c.hero.primaryCta.to}
-              >
-                {c.hero.primaryCta.label}
-              </Link>
-              <Link
-                className={buttonClass({ variant: "secondary", size: "lg" })}
-                to={c.hero.secondaryCta.to}
-              >
-                {c.hero.secondaryCta.label}
-              </Link>
-            </p>
+          <Container>
+            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+              <div className="max-w-3xl">
+                <h1 id="hero-heading" className="font-display text-display text-ink">
+                  {c.hero.headline}
+                </h1>
+                <p className="mt-5 text-body text-muted">{c.hero.subhead}</p>
+                <p className="mt-8 flex flex-wrap items-center gap-3">
+                  <Link
+                    className={buttonClass({ variant: "primary", size: "lg" })}
+                    to={c.hero.primaryCta.to}
+                  >
+                    {c.hero.primaryCta.label}
+                  </Link>
+                  <Link
+                    className={buttonClass({ variant: "secondary", size: "lg" })}
+                    to={c.hero.secondaryCta.to}
+                  >
+                    {c.hero.secondaryCta.label}
+                  </Link>
+                </p>
+              </div>
+              <LandingIsoVignette className="hidden sm:block" />
+            </div>
           </Container>
         </Section>
 

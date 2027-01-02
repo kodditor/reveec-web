@@ -22,14 +22,18 @@
 | `/`                        | Public     | Marketing landing                                       |
 | `/design`                  | Public     | Internal design-system gallery (unlinked)               |
 | `/free-dossier`            | Public     | Free-dossier request form → future `POST /api/v1/leads` |
-| `/sign-in`, `/sign-up`     | Public     | Clerk magic-link                                        |
-| `/org`                     | Signed in  | Choose / create Organization                            |
+| `/get-started`             | Public*    | Custom onboarding (details → email link → org setup)    |
+| `/get-started/verify`      | Public     | Clerk email-link verification handler                   |
+| `/sign-in`                 | Public     | Returning-user Clerk magic-link                         |
+| `/sign-up`, `/org`         | —          | Redirect into `/get-started`                            |
 | `/app`                     | Active org | Broker workspace home                                   |
 | `/app/upload`              | Active org | BOM + PDF intake                                        |
 | `/app/skus/$skuId`         | Active org | SKU detail + stage timeline                             |
 | `/app/skus/$skuId/dossier` | Active org | Dossier view                                            |
 
-Marketing routes (`/`, `/free-dossier`, `/design`) render **without** `AppShell`. Workspace routes use `AppShell`.
+\*Signed-in users without an org resume org completion on `/get-started`; users with an org redirect to `/app`.
+
+Marketing / onboarding routes (`/`, `/free-dossier`, `/design`, `/get-started`) render **without** `AppShell`. Workspace routes use `AppShell`.
 
 ## Landing copy
 
@@ -39,7 +43,7 @@ Marketing routes (`/`, `/free-dossier`, `/design`) render **without** `AppShell`
 
 ## Config
 
-`import config from "@/config"` → `{ app, api, clerk, features }`.
+`import config from "@/config"` → `{ app, api, clerk, features, format }`.
 
 - `features.useMock` — typed fixtures + mock SSE
 - `features.authBypass` — skip Clerk when key absent in mock / `VITE_AUTH_BYPASS=true`
@@ -47,11 +51,13 @@ Marketing routes (`/`, `/free-dossier`, `/design`) render **without** `AppShell`
 
 ## Auth & routing
 
-| Path                   | Guard                                  |
-| ---------------------- | -------------------------------------- |
-| `/sign-in`, `/sign-up` | Public; redirect if already authed+org |
-| `/org`                 | Signed in; pick/create Organization    |
-| `/app`, `/app/*`       | Require active org                     |
+| Path             | Guard                                                            |
+| ---------------- | ---------------------------------------------------------------- |
+| `/get-started`   | Public; signed-in+org → `/app`; signed-in without org → org step |
+| `/sign-in`       | Public; redirect if already authed+org                           |
+| `/app`, `/app/*` | Require active org (else `/get-started`)                         |
+
+See [`docs/onboarding.md`](./onboarding.md) for Clerk Dashboard settings.
 
 Router context carries `auth` from `useRouterAuth()`. API calls use `credentials: "include"` for same-origin Clerk cookies.
 

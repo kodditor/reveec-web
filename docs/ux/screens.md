@@ -65,7 +65,11 @@ Routes live under `src/routes/`. Marketing is public; workspace is Clerk-guarded
 - Download PDF / Excel actions
 - Ordered list of 9 certification data elements (label + value)
 
-## Auth screens
+## Auth / onboarding screens
 
-- `/sign-in`, `/sign-up` — Clerk magic-link
-- `/org` — choose / create Organization (required before `/app`)
+- `/get-started` — custom onboarding: organization name, first/last name, email → email magic-link → workspace setup
+- `/get-started/verify` — Clerk email-link handler (other device/tab)
+- `/sign-in` — returning users (Clerk magic-link); links to `/get-started`
+- `/sign-up`, `/org` — redirect to `/get-started`
+
+Details: [`docs/onboarding.md`](../onboarding.md).

@@ -143,6 +143,30 @@ export const WorkspaceHomeSchema = z.object({
   skus: z.array(SkuSummarySchema),
 });
 
+/** `GET /api/v1/me` — user + active org + lazily provisioned workspace. */
+export const MeSchema = z.object({
+  user: z.object({
+    id: z.string(),
+    email: z.string().nullable(),
+    firstName: z.string().nullable(),
+    lastName: z.string().nullable(),
+    imageUrl: z.string().nullable(),
+  }),
+  organization: z.object({
+    id: z.string(),
+    name: z.string(),
+    role: z.string().nullable(),
+  }),
+  workspace: z.object({
+    id: z.string(),
+    clerkOrgId: z.string(),
+    firmName: z.string(),
+    planTier: z.string(),
+    createdAt: z.string(),
+    updatedAt: z.string(),
+  }),
+});
+
 export type StageName = z.infer<typeof StageNameSchema>;
 export type StageStatus = z.infer<typeof StageStatusSchema>;
 export type Flag = z.infer<typeof FlagSchema>;
@@ -155,3 +179,4 @@ export type DocumentSummary = z.infer<typeof DocumentSummarySchema>;
 export type SkuDetail = z.infer<typeof SkuDetailSchema>;
 export type Dossier = z.infer<typeof DossierSchema>;
 export type WorkspaceHome = z.infer<typeof WorkspaceHomeSchema>;
+export type MeResponse = z.infer<typeof MeSchema>;

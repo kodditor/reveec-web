@@ -1,4 +1,4 @@
-import type { Dossier, SkuDetail, WorkspaceHome } from "@/lib/api/schemas";
+import type { Dossier, MeResponse, SkuDetail, WorkspaceHome } from "@/lib/api/schemas";
 
 /**
  * MOCK DATA — clearly labeled.
@@ -8,8 +8,32 @@ import type { Dossier, SkuDetail, WorkspaceHome } from "@/lib/api/schemas";
 export const MOCK_BANNER =
   "Showing mock data. Set VITE_USE_MOCK=false once reveec-core /api is reachable.";
 
+/** Mock `GET /api/v1/me` — mirrors lazy-provisioned workspace after onboarding. */
+export const mockMe: MeResponse = {
+  user: {
+    id: "user_bypass",
+    email: "broker@pacific.example",
+    firstName: "Ada",
+    lastName: "Ng",
+    imageUrl: null,
+  },
+  organization: {
+    id: "org_bypass_pacific",
+    name: "Pacific Customs Brokers LLC",
+    role: "org:admin",
+  },
+  workspace: {
+    id: "ws_pacific_customs",
+    clerkOrgId: "org_bypass_pacific",
+    firmName: "Pacific Customs Brokers LLC",
+    planTier: "pilot",
+    createdAt: "2026-12-01T00:00:00.000Z",
+    updatedAt: "2026-12-26T22:00:00.000Z",
+  },
+};
+
 export const mockWorkspace: WorkspaceHome = {
-  workspaceId: "org_pacific_customs",
+  workspaceId: "ws_pacific_customs",
   firmName: "Pacific Customs Brokers LLC",
   skus: [
     {

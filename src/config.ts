@@ -16,7 +16,7 @@ const EnvSchema = z.object({
   VITE_API_PROXY_TARGET: z.string().default("http://127.0.0.1:8787"),
   VITE_CLERK_PUBLISHABLE_KEY: z.string().optional().default(""),
   VITE_CLERK_SIGN_IN_URL: z.string().default("/sign-in"),
-  VITE_CLERK_SIGN_UP_URL: z.string().default("/sign-up"),
+  VITE_CLERK_SIGN_UP_URL: z.string().default("/get-started"),
   VITE_USE_MOCK: boolFromEnv.default(true),
   VITE_AUTH_BYPASS: boolFromEnv.default(false),
 });

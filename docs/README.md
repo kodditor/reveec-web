@@ -18,6 +18,7 @@ This `docs/` folder guides work on `kodditor/reveec-web`. **Shared contracts** l
 | [ux/README.md](./ux/README.md)                                                   | Users, flows, screens, stage states, re-runs             |
 | [marketing/landing-copy.md](./marketing/landing-copy.md)                         | Public landing copy (mirror of `src/content/landing.ts`) |
 | [architecture.md](./architecture.md)                                             | Frontend stack, routing, config, Clerk, SSE              |
+| [onboarding.md](./onboarding.md)                                                 | `/get-started` flow + Clerk Dashboard settings           |
 | [frontend-from-backend-architecture.md](./frontend-from-backend-architecture.md) | Backend pipeline implications for UI                     |
 | [deployment.md](./deployment.md)                                                 | Workers routes + local `/api` proxy                      |
 | [conventions.md](./conventions.md)                                               | Web coding & docs conventions                            |

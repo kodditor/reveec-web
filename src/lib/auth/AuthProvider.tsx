@@ -65,7 +65,7 @@ export function AppAuthProvider({ children }: { children: ReactNode }) {
       signUpUrl={config.clerk.signUpUrl}
       afterSignOutUrl="/sign-in"
       taskUrls={{
-        "choose-organization": "/org",
+        "choose-organization": "/get-started",
       }}
     >
       <ClerkAuthBridge>{children}</ClerkAuthBridge>

@@ -18,7 +18,12 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 });
 
 function isBarePath(pathname: string) {
-  return pathname === "/" || pathname.startsWith("/free-dossier") || pathname.startsWith("/design");
+  return (
+    pathname === "/" ||
+    pathname.startsWith("/free-dossier") ||
+    pathname.startsWith("/design") ||
+    pathname.startsWith("/get-started")
+  );
 }
 
 function RootLayout() {

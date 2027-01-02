@@ -52,21 +52,51 @@ Clerk session (cookie on same origin; `Authorization: Bearer` also accepted). Wo
 
 ## Endpoints
 
-| Method | Path                                    | Auth       | Status  | Notes                        |
-| ------ | --------------------------------------- | ---------- | ------- | ---------------------------- |
-| GET    | `/api/health`                           | no         | live    | Liveness                     |
-| GET    | `/api/v1`                               | no         | live    | Catalog                      |
-| GET    | `/api/v1/health`                        | no         | live    |                              |
-| GET    | `/api/v1/pipeline/stages`               | no         | live    |                              |
-| GET    | `/api/v1/pipeline/invalidation`         | no         | live    |                              |
-| GET    | `/api/v1/workspace`                     | org        | stub    | Broker home + SKU list       |
-| GET    | `/api/v1/skus/:skuId`                   | org        | stub    | Detail + stages              |
-| POST   | `/api/v1/skus/:skuId/revalidate`        | org        | stub    | `202` + `{ runId }`          |
-| GET    | `/api/v1/runs/:runId/events`            | org cookie | live    | SSE — see [sse.md](./sse.md) |
-| POST   | `/api/v1/webhooks/clerk`                | Svix       | stub    | Org/user sync                |
-| GET    | `/api/v1/skus/:skuId/dossier`           | org        | planned |                              |
-| POST   | `/api/v1/uploads`                       | org        | planned | multipart BOM + PDFs         |
-| PATCH  | `/api/v1/skus/:skuId/bom/lines/:lineId` | org        | planned |                              |
+| Method | Path                                    | Auth       | Status  | Notes                                      |
+| ------ | --------------------------------------- | ---------- | ------- | ------------------------------------------ |
+| GET    | `/api/health`                           | no         | live    | Liveness                                   |
+| GET    | `/api/v1`                               | no         | live    | Catalog                                    |
+| GET    | `/api/v1/health`                        | no         | live    |                                            |
+| GET    | `/api/v1/me`                            | org        | live    | User + active org + workspace (onboarding) |
+| GET    | `/api/v1/pipeline/stages`               | no         | live    |                                            |
+| GET    | `/api/v1/pipeline/invalidation`         | no         | live    |                                            |
+| GET    | `/api/v1/workspace`                     | org        | stub    | Broker home + SKU list                     |
+| GET    | `/api/v1/skus/:skuId`                   | org        | stub    | Detail + stages                            |
+| POST   | `/api/v1/skus/:skuId/revalidate`        | org        | stub    | `202` + `{ runId }`                        |
+| GET    | `/api/v1/runs/:runId/events`            | org cookie | live    | SSE — see [sse.md](./sse.md)               |
+| POST   | `/api/v1/webhooks/clerk`                | Svix       | live    | User/org/membership → Mongo                |
+| GET    | `/api/v1/skus/:skuId/dossier`           | org        | planned |                                            |
+| POST   | `/api/v1/uploads`                       | org        | planned | multipart BOM + PDFs                       |
+| PATCH  | `/api/v1/skus/:skuId/bom/lines/:lineId` | org        | planned |                                            |
+
+### `GET /api/v1/me`
+
+Requires signed-in user + active Clerk organization. Lazy-provisions workspace/user if webhooks are delayed.
+
+```ts
+{
+  user: {
+    id: string;
+    email: string | null;
+    firstName: string | null;
+    lastName: string | null;
+    imageUrl: string | null;
+  }
+  organization: {
+    id: string;
+    name: string;
+    role: string | null;
+  }
+  workspace: {
+    id: string;
+    clerkOrgId: string;
+    firmName: string;
+    planTier: string;
+    createdAt: string;
+    updatedAt: string;
+  }
+}
+```
 
 ### `POST /api/v1/skus/:skuId/revalidate`
 
